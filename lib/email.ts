@@ -51,6 +51,28 @@ interface BookingEmailData {
     specialRequests?: string;
 }
 
+function escapeText(value: string) {
+    return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+// Escape only the HTML copy. Keep recipient addresses and plain-text subjects unchanged.
+function emailHtmlData(data: BookingEmailData): BookingEmailData {
+    return {
+        ...data,
+        customerEmail: escapeText(data.customerEmail),
+        customerName: escapeText(data.customerName ?? ''),
+        bookingRef: escapeText(data.bookingRef),
+        packageTitle: data.packageTitle && escapeText(data.packageTitle),
+        travelDate: data.travelDate && escapeText(data.travelDate),
+        travelMonth: data.travelMonth && escapeText(data.travelMonth),
+        tripLength: data.tripLength && escapeText(data.tripLength),
+        travelStyles: data.travelStyles?.map(escapeText),
+        message: data.message && escapeText(data.message),
+        specialRequests: data.specialRequests && escapeText(data.specialRequests),
+    };
+}
+
 function buildCustomerHtml(data: BookingEmailData): string {
     const details: string[] = [];
     if (data.packageTitle) details.push(`<tr><td style="padding:8px 16px;color:#78716c;font-size:14px;">Journey</td><td style="padding:8px 16px;font-size:14px;font-weight:600;color:#1c1917;">${data.packageTitle}</td></tr>`);
@@ -71,7 +93,7 @@ function buildCustomerHtml(data: BookingEmailData): string {
 
     <!-- Main Card -->
     <div style="background:#ffffff;border-radius:16px;padding:40px 32px;border:1px solid #e7e5e4;">
-      <p style="color:#78716c;font-size:12px;text-transform:uppercase;letter-spacing:0.15em;margin:0 0 8px;">Booking Confirmed</p>
+      <p style="color:#78716c;font-size:12px;text-transform:uppercase;letter-spacing:0.15em;margin:0 0 8px;">Enquiry Received</p>
       <h2 style="font-size:22px;color:#1c1917;margin:0 0 8px;">Thank you, ${(data.customerName ?? '').split(/\s+/).filter(Boolean)[0] || 'there'}!</h2>
       <p style="font-size:14px;color:#57534e;line-height:1.6;margin:0 0 24px;">
         Your enquiry has been received and a dedicated Avelora travel designer will be in touch within 24 hours to begin crafting your perfect journey.
@@ -121,7 +143,7 @@ function buildCustomerHtml(data: BookingEmailData): string {
 
 function buildOwnerHtml(data: BookingEmailData): string {
     const baseUrl = siteBaseUrl();
-    const adminBookingsUrl = baseUrl ? `${baseUrl}/admin/bookings` : 'https://example.com/admin/bookings';
+    const adminBookingsUrl = baseUrl ? `${baseUrl}/admin/bookings` : 'https://www.aveloratravel.com.au/admin/bookings';
     const ownerLogo = baseUrl
         ? `<div style="text-align:center;margin-bottom:20px;"><img src="${baseUrl}${AVELORA_LOGO_PATH}" alt="Avelora Travel" width="160" style="max-width:160px;height:auto;" /></div>`
         : '';
@@ -178,6 +200,7 @@ export async function sendBookingEmails(data: BookingEmailData): Promise<void> {
     }
 
     try {
+        const htmlData = emailHtmlData(data);
         const promises: Promise<unknown>[] = [];
 
         // 1. Customer confirmation — only if we have their email
@@ -186,8 +209,8 @@ export async function sendBookingEmails(data: BookingEmailData): Promise<void> {
                 resend.emails.send({
                     from: FROM_EMAIL,
                     to: data.customerEmail,
-                    subject: `Booking Confirmed — ${data.bookingRef} | Avelora Travel`,
-                    html: buildCustomerHtml(data),
+                    subject: `Enquiry Received — ${data.bookingRef} | Avelora Travel`,
+                    html: buildCustomerHtml(htmlData),
                 })
             );
         }
@@ -198,7 +221,7 @@ export async function sendBookingEmails(data: BookingEmailData): Promise<void> {
                 from: FROM_EMAIL,
                 to: BUSINESS_EMAIL,
                 subject: `New Booking: ${data.customerName ?? 'Guest'} — ${data.bookingRef}`,
-                html: buildOwnerHtml(data),
+                html: buildOwnerHtml(htmlData),
             })
         );
 

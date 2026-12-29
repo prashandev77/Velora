@@ -20,7 +20,6 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { getAllPackages, getPackageById, getPackageRouteParams } from '@/lib/data';
 import Timeline from '@/components/Timeline';
-import BookPackageLink from '@/components/BookPackageLink';
 
 // Generate static paths for all packages
 export async function generateStaticParams() {

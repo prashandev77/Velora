@@ -38,16 +38,16 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
     if (!guide) notFound();
 
     const category = guide.guide_categories as unknown as { id: string; name: string; slug: string } | null;
-    const tags = (guide as any).tags as string[] | undefined;
+    const tags = guide.tags as string[] | undefined;
 
     // Fetch related guides: first try tags overlap, then fallback to same category
-    let relatedGuides: any[] = [];
+    let relatedGuides: { id: string; title: string; slug: string; short_description: string | null; featured_image: string | null }[] = [];
     
     if (tags && tags.length > 0) {
         // Find guides that overlap in tags
         const { data } = await supabase
             .from('guides')
-            .select('id, title, slug, short_description, featured_image, published_at, guide_categories(name, slug)')
+            .select('id, title, slug, short_description, featured_image')
             .eq('status', 'published')
             .neq('id', guide.id)
             .overlaps('tags', tags)
@@ -63,7 +63,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
         // Fallback to category based
         const { data } = await supabase
             .from('guides')
-            .select('id, title, slug, short_description, featured_image, published_at, guide_categories(name, slug)')
+            .select('id, title, slug, short_description, featured_image')
             .eq('status', 'published')
             .eq('category_id', category.id)
             .neq('id', guide.id)

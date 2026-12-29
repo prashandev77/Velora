@@ -16,7 +16,7 @@ interface GuideData {
     title: string;
     slug: string;
     shortDescription: string;
-    content: any[];
+    content: unknown[] | string;
     tags?: string[];
     featuredImage: string;
     categoryId: string | null;

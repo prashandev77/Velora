@@ -14,7 +14,7 @@ export default function FAQ() {
     const currentCategory = categories[activeTab];
 
     return (
-        <section className="min-h-screen flex items-center py-20 md:py-28 bg-[#F7F5F2]">
+        <section id="faq" className="scroll-mt-24 min-h-screen flex items-center py-20 md:py-28 bg-[#F7F5F2]">
             <div className="max-w-4xl mx-auto px-6 md:px-12 w-full">
                 <div className="text-center mb-10 md:mb-14">
                     <span className="text-gold/90 text-xs md:text-sm font-medium uppercase tracking-[0.25em] mb-3 block">

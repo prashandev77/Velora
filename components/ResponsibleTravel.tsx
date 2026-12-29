@@ -1,6 +1,8 @@
-import { Leaf, Heart, Shield, Globe, ArrowRight } from 'lucide-react';
+import { Heart, Shield, Globe, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';const features = [
+import Link from 'next/link';
+
+const features = [
     {
         icon: Globe,
         title: 'Local First',
@@ -57,9 +59,9 @@ export default function ResponsibleTravel() {
                         </div>
                     </div>
                     <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-                        <Image 
-                            src="https://images.unsplash.com/photo-1550937000-0230f878f28e?q=80&w=2787&auto=format&fit=crop"
-                            alt="Tea plucker in Sri Lanka"
+                        <Image
+                            src="/images/tea-plantation.jpg"
+                            alt="Tea plantation in Sri Lanka"
                             fill
                             className="object-cover"
                             sizes="(max-width: 768px) 100vw, 50vw"

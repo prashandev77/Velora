@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { getAllPackages } from '@/lib/data';
+import { getAllPackages, toPackageCard } from '@/lib/data';
 import JourneysClient from './JourneysClient';
 
 export const metadata: Metadata = {
@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 export default async function JourneysPage() {
     const packages = await getAllPackages();
-    return <JourneysClient packages={packages} />;
+    return <JourneysClient packages={packages.map(toPackageCard)} />;
 }

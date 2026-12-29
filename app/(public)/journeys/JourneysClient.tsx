@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { journeysPageContent } from '@/lib/content';
-import { Package } from '@/lib/types';
+import type { PackageCard } from '@/lib/data';
 
-export default function JourneysClient({ packages }: { packages: Package[] }) {
+export default function JourneysClient({ packages }: { packages: PackageCard[] }) {
     return (
         <main className="min-h-screen bg-white pt-28 pb-20">
             <div className="max-w-6xl mx-auto px-6 md:px-12">

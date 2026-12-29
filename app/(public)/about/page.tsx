@@ -92,6 +92,8 @@ export default function AboutPage() {
 
                 {/* Sustainability */}
                 <motion.div
+                    id="responsible-travel"
+                    className="scroll-mt-28"
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}

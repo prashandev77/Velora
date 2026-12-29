@@ -9,10 +9,15 @@ import StartPlanning from '@/components/StartPlanning';
 import HowItWorks from '@/components/HowItWorks';
 import PrivateTravelPromise from '@/components/PrivateTravelPromise';
 import FAQ from '@/components/FAQ';
-import { getAllPackages } from '@/lib/data';
+import { Suspense } from 'react';
+import { getAllPackages, toPackageCard } from '@/lib/data';
 
-export default async function Home() {
+async function FeaturedJourneys() {
   const packages = await getAllPackages();
+  return <SignatureJourneys packages={packages.map(toPackageCard)} />;
+}
+
+export default function Home() {
 
   return (
     <>
@@ -25,7 +30,9 @@ export default async function Home() {
       {/* 4. Campaign – What's Your Sri Lanka? */}
       <WhatsYourSriLanka />
       {/* 5. Journeys – Signature Packages */}
-      <SignatureJourneys packages={packages} />
+      <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+        <FeaturedJourneys />
+      </Suspense>
       {/* 6. Exploration – Sri Lanka by Province Map */}
       <Destinations />
       {/* 7. Responsibility - Travel with Purpose */}

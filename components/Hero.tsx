@@ -64,7 +64,8 @@ export default function Hero() {
                             alt={slide.headline}
                             fill
                             className="object-cover"
-                            priority={slide.id === 1}
+                            loading="eager"
+                            fetchPriority={slide.id === 1 ? 'high' : 'auto'}
                             sizes="100vw"
                         />
                     </motion.div>
@@ -79,7 +80,7 @@ export default function Hero() {
             {/* ── Content ── */}
             <div className="relative z-10 flex h-full items-end pb-28 md:items-end md:pb-32 lg:pb-36">
                 <div className="w-full max-w-7xl mx-auto px-6 md:px-16">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                         <motion.div
                             key={slide.id}
                             initial={{ opacity: 0, y: 20 }}

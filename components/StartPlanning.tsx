@@ -35,6 +35,7 @@ export default function StartPlanning() {
     const [specialOccasion, setSpecialOccasion] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [attempt, setAttempt] = useState(0);
     const [submitError, setSubmitError] = useState('');
     const [nameError, setNameError] = useState('');
     const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -139,13 +140,15 @@ export default function StartPlanning() {
         } catch {
             setSubmitError('Something went wrong. Please try again.');
         } finally {
+            setTurnstileToken(null);
+            setAttempt((value) => value + 1);
             setIsSubmitting(false);
         }
     };
 
     if (isSubmitted) {
         return (
-            <section className="relative py-20 md:py-28 bg-white overflow-hidden">
+            <section id="start-planning" className="scroll-mt-24 relative py-20 md:py-28 bg-white overflow-hidden">
                 <div className="relative z-10 max-w-xl mx-auto px-6 text-center">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -171,7 +174,7 @@ export default function StartPlanning() {
     }
 
     return (
-        <section className="relative py-20 md:py-28 bg-white overflow-hidden">
+        <section id="start-planning" className="scroll-mt-24 relative py-20 md:py-28 bg-white overflow-hidden">
             <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12">
                 {/* Header */}
                 <motion.div
@@ -442,7 +445,7 @@ export default function StartPlanning() {
                         </div>
                     </div>
 
-                    <TurnstileWidget
+                    <TurnstileWidget key={attempt}
                         onToken={(t) => setTurnstileToken(t)}
                         onExpire={() => setTurnstileToken(null)}
                     />

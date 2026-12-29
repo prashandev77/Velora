@@ -1,12 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabase = createClient(
-  'https://gpcdketdorvafupgbejw.supabase.co',
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdwY2RrZXRkb3J2YWZ1cGdiZWp3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc3MTc2NjE4MiwiZXhwIjoyMDg3MzQyMTgyfQ.NvqD7ui8xelxxqFFaSWxYjGtBfLkltIXdEEb758hU8I'
-);
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!url || !key) throw new Error('Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY before seeding.');
+const supabase = createClient(url, key);
 
 async function seed() {
-  const { data, error } = await supabase.from('packages').upsert([
+  const { error } = await supabase.from('packages').upsert([
     {
       slug: 'the-girls-escape',
       category: 'adventure',

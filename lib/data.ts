@@ -66,6 +66,14 @@ export function mapDbToPackage(dbPkg: DbPackage): Package {
     };
 }
 
+// Client-side cards don't need full itineraries, gallery arrays or map coordinates.
+export function toPackageCard(pkg: Package) {
+    const { id, slug, category, title, days, priceFromAud, image_url, description, tag, travelStyle, route } = pkg;
+    return { id, slug, category, title, days, priceFromAud, image_url, description, tag, travelStyle, route };
+}
+
+export type PackageCard = ReturnType<typeof toPackageCard>;
+
 export async function getAllPackages(): Promise<Package[]> {
     const getCached = unstable_cache(
         async () => {
@@ -109,28 +117,6 @@ export async function getPackagesByCategory(category: string): Promise<Package[]
     return getCached();
 }
 
-export async function getPackageBySlug(category: string, slug: string): Promise<Package | undefined> {
-    const getCached = unstable_cache(
-        async () => {
-            const supabase = getPublicSupabase();
-            if (!supabase) {
-                console.error('[lib/data] Supabase env missing');
-                return undefined;
-            }
-            const { data } = await supabase
-                .from('packages')
-                .select(PACKAGE_COLUMNS)
-                .eq('category', category)
-                .eq('slug', slug)
-                .single();
-            return data ? mapDbToPackage(data) : undefined;
-        },
-        ['package-by-slug', category, slug],
-        { revalidate: 300, tags: ['packages', `package-${category}-${slug}`] }
-    );
-    return getCached();
-}
-
 export async function getPackageById(id: string): Promise<Package | undefined> {
     const getCached = unstable_cache(
         async () => {
@@ -142,11 +128,12 @@ export async function getPackageById(id: string): Promise<Package | undefined> {
             const { data } = await supabase
                 .from('packages')
                 .select(PACKAGE_COLUMNS)
+                .eq('is_active', true)
                 .eq('id', id)
                 .single();
             return data ? mapDbToPackage(data) : undefined;
         },
-        ['package-by-id', id],
+        ['active-package-by-id', id],
         { revalidate: 300, tags: ['packages', `package-${id}`] }
     );
     return getCached();

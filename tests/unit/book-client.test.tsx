@@ -53,7 +53,8 @@ describe('BookClient', () => {
         const user = userEvent.setup();
         render(<BookClient packId={pkg.id} pkg={pkg} />);
 
-        await user.type(screen.getByLabelText(/travel date/i), '2026-12-20');
+        const futureDate = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+        await user.type(screen.getByLabelText(/travel date/i), futureDate);
         await user.click(screen.getAllByRole('button', { name: /next step/i }).at(-1)!);
 
         const guestInputs = screen.getAllByPlaceholderText(/guest \d+ full name/i);

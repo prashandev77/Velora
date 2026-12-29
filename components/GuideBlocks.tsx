@@ -26,7 +26,7 @@ export default function GuideBlocks({ blocks }: GuideBlocksProps) {
                     case 'related-links':
                         return <RelatedLinksBlock key={`block-${index}`} block={block} />;
                     default:
-                        console.warn('Unknown block type:', (block as any).type);
+                        console.warn('Unknown block type:', block);
                         return null;
                 }
             })}

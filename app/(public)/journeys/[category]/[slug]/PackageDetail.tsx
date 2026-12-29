@@ -19,8 +19,8 @@ import {
     CreditCard,
     Clock,
 } from 'lucide-react';
-import { Package } from '@/lib/types';
-import BookPackageLink from '@/components/BookPackageLink';
+import type { Package } from '@/lib/types';
+import type { PackageCard } from '@/lib/data';
 
 // Lazy-load the Leaflet map (client-only, no SSR)
 const JourneyMap = dynamic(() => import('@/components/JourneyMap'), {
@@ -58,7 +58,7 @@ export default function PackageDetail({
     relatedPackages 
 }: { 
     pkg: Package; 
-    relatedPackages: Package[];
+    relatedPackages: PackageCard[];
 }) {
     const [expandedDays, setExpandedDays] = useState<Set<number>>(new Set([0]));
     

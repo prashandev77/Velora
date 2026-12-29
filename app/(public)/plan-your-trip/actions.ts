@@ -1,5 +1,6 @@
 'use server';
 
+import { after } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { sendBookingEmails } from '@/lib/email';
 import { generateBookingRef } from '@/lib/booking-ref';
@@ -77,7 +78,7 @@ export async function submitInquiry(formData: FormData) {
             return { success: false, error: GENERIC_ERROR };
         }
 
-        void sendBookingEmails({
+        after(() => sendBookingEmails({
             customerEmail: email,
             customerName: name,
             bookingRef,
@@ -86,7 +87,7 @@ export async function submitInquiry(formData: FormData) {
             guestCount,
             travelStyles: travelStyles.length > 0 ? travelStyles : undefined,
             message: message || undefined,
-        }).catch((err) => console.error('Background inquiry email error:', err));
+        }));
 
         return { success: true, bookingRef };
     } catch (err) {

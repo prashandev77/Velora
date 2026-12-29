@@ -1,5 +1,6 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -68,6 +69,10 @@ const slideVariants = {
 };
 
 export default function PlanYourTripPage() {
+    const params = useSearchParams();
+    const journey = params.get('journeyName')?.trim().slice(0, 120);
+    const [submitError, setSubmitError] = useState('');
+    const [attempt, setAttempt] = useState(0);
     const [step, setStep] = useState(0);
     const [direction, setDirection] = useState(0);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -143,6 +148,7 @@ export default function PlanYourTripPage() {
         if (turnstileEnabled && !turnstileToken) {
             return;
         }
+        setSubmitError('');
         setIsSubmitting(true);
         const fd = new FormData();
         fd.set('name', formData.fullName);
@@ -153,17 +159,24 @@ export default function PlanYourTripPage() {
         fd.set('duration', formData.tripLength);
         fd.set('experiences', formData.selectedStyles.join(', '));
         fd.set('num_travelers', formData.travellers);
-        fd.set('message', formData.message);
+        fd.set('message', [journey && `Journey: ${journey}`, formData.message].filter(Boolean).join('\n'));
         fd.set('cf-turnstile-response', turnstileToken ?? '');
         fd.set('website', honeypotRef.current?.value ?? '');
 
-        const result = await submitInquiry(fd);
-        if (result && typeof result === 'object' && 'success' in result && result.success === false) {
+        try {
+            const result = await submitInquiry(fd);
+            if (result.success) {
+                setIsSubmitted(true);
+                return;
+            }
+            setSubmitError(result.error || 'We could not save your enquiry. Please try again.');
+        } catch {
+            setSubmitError('We could not confirm your enquiry. Please check your connection and try again.');
+        } finally {
             setIsSubmitting(false);
-            return;
+            setTurnstileToken(null);
+            setAttempt((value) => value + 1);
         }
-        setIsSubmitted(true);
-        setIsSubmitting(false);
     };
 
     /* ── Success Screen ── */
@@ -415,8 +428,9 @@ export default function PlanYourTripPage() {
                                 <div className="space-y-6">
                                     {/* When are you travelling? */}
                                     <div>
-                                        <Label className="text-stone-600 mb-2 block">When are you travelling?</Label>
+                                        <Label htmlFor="travelMonth" className="text-stone-600 mb-2 block">When are you travelling?</Label>
                                         <select
+                                            id="travelMonth"
                                             value={formData.travelMonth}
                                             onChange={(e) =>
                                                 setFormData({ ...formData, travelMonth: e.target.value })
@@ -520,7 +534,9 @@ export default function PlanYourTripPage() {
                                     The more you tell us, the better we can design your dream trip.
                                 </p>
 
+                                {journey && <p className="mb-4 text-sm text-stone-700 break-words">Selected journey: {journey}</p>}
                                 <Textarea
+                                    aria-label="Trip details"
                                     placeholder="Celebrating an anniversary, travelling with family, prefer boutique stays..."
                                     value={formData.message}
                                     onChange={(e) =>
@@ -530,7 +546,7 @@ export default function PlanYourTripPage() {
                                     className="bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-400 focus:border-gold/60 resize-none"
                                 />
 
-                                <TurnstileWidget
+                                <TurnstileWidget key={attempt}
                                     onToken={(t) => setTurnstileToken(t)}
                                     onExpire={() => setTurnstileToken(null)}
                                 />
@@ -570,13 +586,17 @@ export default function PlanYourTripPage() {
                         )}
                     </AnimatePresence>
 
+                    {step === 2 && submitError && (
+                        <p role="alert" className="mt-4 text-sm text-red-700">{submitError}</p>
+                    )}
                     {/* Navigation Buttons */}
-                    <div className="flex items-center justify-between mt-8">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mt-8">
                         {step > 0 ? (
                             <Button
                                 type="button"
                                 variant="ghost"
                                 onClick={goBack}
+                                disabled={isSubmitting}
                                 className="text-stone-500 hover:text-stone-800 hover:bg-stone-100"
                             >
                                 <ChevronLeft className="w-4 h-4 mr-1" />

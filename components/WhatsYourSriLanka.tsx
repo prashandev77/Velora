@@ -7,12 +7,11 @@ export default function WhatsYourSriLanka() {
         <section className="relative w-full min-h-[60vh] flex items-center justify-center overflow-hidden">
             <div className="absolute inset-0 bg-stone-900">
                 <Image
-                    src="https://images.unsplash.com/photo-1546708973-195c8088001e?q=80&w=2940&auto=format&fit=crop"
-                    alt="Sri Lanka landscape"
+                    src="/images/sigiriya.jpg"
+                    alt="Sigiriya, Sri Lanka"
                     fill
                     className="object-cover opacity-60"
                     sizes="100vw"
-                    priority
                 />
             </div>
             

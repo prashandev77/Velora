@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight, MapPin, Calendar } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -94,10 +95,13 @@ export default async function JourneyCategoryPage({
                                 className="group rounded-3xl overflow-hidden bg-sand border border-deep/5 hover:shadow-xl transition-all"
                             >
                                 {/* Image */}
-                                <div className="relative overflow-hidden">
-                                    <div
-                                        className="aspect-[4/3] bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
-                                        style={{ backgroundImage: `url(${pkg.image_url})` }}
+                                <div className="relative aspect-[4/3] overflow-hidden">
+                                    <Image
+                                        src={pkg.image_url}
+                                        alt={pkg.title}
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                        className="object-cover group-hover:scale-105 transition-transform duration-700"
                                     />
                                     {pkg.tag && (
                                         <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-gold/90 text-deep text-xs font-semibold uppercase tracking-wider">

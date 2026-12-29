@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import { signatureJourneysContent } from '@/lib/content';
-import { Package } from '@/lib/types';
+import type { PackageCard } from '@/lib/data';
 
 interface Props {
-    packages: Package[];
+    packages: PackageCard[];
 }
 
 export default function SignatureJourneys({ packages }: Props) {
@@ -26,7 +26,7 @@ export default function SignatureJourneys({ packages }: Props) {
     }));
 
     return (
-        <section className="min-h-screen flex items-center py-20 md:py-28 bg-white">
+        <section id="packages" className="scroll-mt-24 min-h-screen flex items-center py-20 md:py-28 bg-white">
             <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
                 {/* Header */}
                 <div className="text-center mb-14 md:mb-20">
