@@ -1,5 +1,6 @@
 'use client';
 
+import {useSettings} from '@/components/Social';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -28,11 +29,13 @@ const fadeUp = {
 const confidencePoints = bookingPageContent.confidencePoints;
 
 const sectionIcons = [CalendarCheck, CreditCard, RefreshCw, AlertCircle, XCircle, Umbrella, AlertCircle, ShieldCheck];
-const sections = bookingPageContent.sections.map((s, i) => ({ icon: sectionIcons[i], ...s }));
+
 
 export default function BookingPage() {
+    const settings=useSettings();
+    const sections=settings.sections.map((s,i)=>({icon:sectionIcons[i],...s}));
     return (
-        <div className="payment-page min-h-screen bg-white">
+        <div className="payment-page [overflow-wrap:anywhere] min-h-screen bg-white">
             {/* ── Hero Banner ── */}
             <section className="relative min-h-[60vh] flex items-end overflow-hidden">
                 <Image
@@ -56,8 +59,7 @@ export default function BookingPage() {
                         {/* Gold divider */}
                         <div className="w-14 h-[2px] bg-gold mx-auto mb-8" />
                         <p className="text-white/80 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-                            Planning your journey with Avelora is simple and transparent. A small deposit
-                            secures your itinerary, with the balance payable closer to your travel date.
+                            {settings.intro}
                         </p>
                     </motion.div>
                 </div>
@@ -102,7 +104,7 @@ export default function BookingPage() {
                         </h2>
                         <div className="w-14 h-[2px] bg-gold mx-auto mb-6" />
                         <p className="text-stone-500 text-base max-w-2xl mx-auto leading-relaxed">
-                            {bookingPageContent.reserveSection.subtitle}
+                            {settings.reserve}
                         </p>
                     </motion.div>
 
@@ -110,7 +112,7 @@ export default function BookingPage() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-14">
                         {sections.map((s, i) => (
                             <motion.div
-                                key={s.title}
+                                key={i}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -147,13 +149,10 @@ export default function BookingPage() {
                             </h2>
                             <div className="w-10 h-[2px] bg-gold mb-6" />
                             <p className="text-stone-500 text-sm leading-relaxed mb-8">
-                                {bookingPageContent.paymentMethods.subtitle}
+                                {settings.methodsIntro}
                             </p>
                             <div className="flex flex-col gap-4">
-                                {[
-                                    { icon: Banknote, label: 'Bank transfer' },
-                                    { icon: CreditCard, label: 'Credit card payments' },
-                                ].map(({ icon: Icon, label }) => (
+                                {settings.methods.map(label=>({label,icon:/bank|transfer/i.test(label)?Banknote:CreditCard})).map(({ icon: Icon, label }) => (
                                     <div key={label} className="flex items-center gap-4 bg-white border border-stone-100 rounded-2xl px-5 py-4">
                                         <div className="w-10 h-10 rounded-xl bg-gold/8 border border-gold/15 flex items-center justify-center flex-shrink-0">
                                             <Icon className="w-5 h-5 text-gold" strokeWidth={1.5} />
@@ -176,19 +175,16 @@ export default function BookingPage() {
                                 <Lock className="w-7 h-7 text-gold" strokeWidth={1.5} />
                             </div>
                             <h3 className="font-heading text-xl font-bold text-white mb-3">
-                                {bookingPageContent.securePayment.heading}
+                                {settings.security}
                             </h3>
                             <div className="w-10 h-[2px] bg-gold mx-auto mb-5" />
                             <p className="text-stone-400 text-sm leading-relaxed mb-6">
-                                All payments are processed securely and confirmations will be issued
-                                immediately upon receipt.
+                                {settings.confirmation}
                             </p>
                             <div className="flex items-start gap-3 bg-white/5 border border-white/10 rounded-2xl p-4 text-left">
                                 <ShieldCheck className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" strokeWidth={1.5} />
                                 <p className="text-stone-400 text-xs leading-relaxed">
-                                    Avelora Travel works with carefully selected boutique hotels and partners
-                                    across Sri Lanka. Early deposits allow us to secure the best availability
-                                    for your travel dates.
+                                    {settings.note}
                                 </p>
                             </div>
                         </motion.div>

@@ -1,4 +1,5 @@
 'use client';
+import { SocialLinks, CopyrightYear, useSettings } from '../Social';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, Heart, Menu, MessageCircle, X } from 'lucide-react';
@@ -17,7 +18,12 @@ function Nav() {
   return (
     <>
       {pages.map((p) => (
-        <Link prefetch={false} key={p.href} className={path === p.href ? 'here' : ''} href={p.href}>
+        <Link
+          prefetch={false}
+          key={p.href}
+          className={path === p.href ? 'here' : ''}
+          href={p.href}
+        >
           {p.label}
         </Link>
       ))}
@@ -45,13 +51,20 @@ export function Header({
     function draw() {
       node.classList.toggle('compact', inside || scrollY > 55);
       bar.style.transform =
-        'scaleX(' + scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + ')';
+        'scaleX(' +
+        scrollY /
+          Math.max(1, document.documentElement.scrollHeight - innerHeight) +
+        ')';
       if (!reduced.matches && views && reel) {
-        views.style.transform = 'translateY(' + Math.min(scrollY * 0.19, 200) + 'px)';
+        views.style.transform =
+          'translateY(' + Math.min(scrollY * 0.19, 200) + 'px)';
         const r = reel.getBoundingClientRect();
         reel.style.transform =
           'translateY(' +
-          Math.max(-80, Math.min((innerHeight / 2 - r.top - r.height / 2) * 0.18, 80)) +
+          Math.max(
+            -80,
+            Math.min((innerHeight / 2 - r.top - r.height / 2) * 0.18, 80),
+          ) +
           'px)';
       }
       frame = 0;
@@ -85,7 +98,10 @@ export function Header({
             <Heart className="ico" />
           </button>
         )}
-        <Link className="pill outline" href={inside ? '/plan-your-trip' : '#start-planning'}>
+        <Link
+          className="pill outline"
+          href={inside ? '/plan-your-trip' : '#start-planning'}
+        >
           {navbarContent.ctaLabel}
           <ArrowUpRight className="ico" />
         </Link>
@@ -139,7 +155,8 @@ export function Drawer({
       aria-labelledby="dialogTitle"
       onCancel={close}
       onClick={(e) => {
-        if (e.target === e.currentTarget || (e.target as Element).closest('a')) close();
+        if (e.target === e.currentTarget || (e.target as Element).closest('a'))
+          close();
       }}
     >
       <button className="round close" aria-label="Close" onClick={close}>
@@ -159,22 +176,34 @@ export function Drawer({
   );
 }
 export function Foot() {
+  const whatsapp = useSettings().social['WhatsApp Business'];
   return (
     <>
       <footer id="contact">
         <div className="columns">
           <div>
             <Link href="/">
-              <Image width={148} height={110} alt="Avelora Travel" src={AVELORA_LOGO_PATH} unoptimized />
+              <Image
+                width={148}
+                height={110}
+                alt="Avelora Travel"
+                src={AVELORA_LOGO_PATH}
+                unoptimized
+              />
             </Link>
             <p>{footer.description}</p>
             <p>
               {footer.contact.location}
               <br />
-              <a href={'mailto:' + footer.contact.email}>{footer.contact.email}</a>
+              <a href={'mailto:' + footer.contact.email}>
+                {footer.contact.email}
+              </a>
               <br />
-              <a href={'tel:' + footer.contact.phone.replaceAll(' ', '')}>{footer.contact.phone}</a>
+              <a href={'tel:' + footer.contact.phone.replaceAll(' ', '')}>
+                {footer.contact.phone}
+              </a>
             </p>
+            <SocialLinks />
           </div>
           {Object.entries(footerLinks).map(([k, links]) => (
             <div key={k}>
@@ -189,7 +218,7 @@ export function Foot() {
         </div>
         <div className="fine">
           <span>
-            © {new Date().getFullYear()} {footer.copyright}
+            © <CopyrightYear /> {footer.copyright}
           </span>
           {footer.tagline}
           <a className="round" aria-label="Back to top" href="#">
@@ -197,20 +226,18 @@ export function Foot() {
           </a>
         </div>
       </footer>
-      <a
-        id="whatsapp"
-        href={
-          'https://wa.me/' +
-          footer.contact.phone.replace(/\D/g, '') +
-          '?text=Hi%20Avelora%20Travel%2C%20I%20would%20like%20to%20plan%20a%20trip.'
-        }
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-      >
-        <MessageCircle className="ico" />
-        <span>Chat on WhatsApp</span>
-      </a>
+      {whatsapp && (
+        <a
+          id="whatsapp"
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <MessageCircle className="ico" />
+          <span>Chat on WhatsApp</span>
+        </a>
+      )}
     </>
   );
 }
@@ -220,7 +247,10 @@ export function InteriorHeader() {
     <div className="avelora">
       <Header openMenu={() => setMenu(true)} />
       {menu && (
-        <Drawer title={navbarContent.mobileNavLabel} close={() => setMenu(false)}>
+        <Drawer
+          title={navbarContent.mobileNavLabel}
+          close={() => setMenu(false)}
+        >
           <MenuLinks />
         </Drawer>
       )}

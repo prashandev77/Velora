@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Image from 'next/image';
 import {
+    Settings,
     LayoutDashboard,
     Package,
     CalendarCheck,
@@ -44,6 +45,7 @@ const mainNav: NavItem[] = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/bookings', label: 'Bookings', icon: CalendarCheck },
     { href: '/admin/packages', label: 'Packages', icon: Package },
+    { href: '/admin/settings', label: 'Website settings', icon: Settings },
 ];
 
 const navGroups: NavGroup[] = [

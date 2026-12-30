@@ -1,5 +1,6 @@
 'use client';
 
+import {useSettings} from '@/components/Social';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -60,6 +61,7 @@ export default function PackageDetail({
     pkg: Package; 
     relatedPackages: PackageCard[];
 }) {
+    const {sections}=useSettings();
     const [expandedDays, setExpandedDays] = useState<Set<number>>(new Set([0]));
     
     const toggleDay = (i: number) => {
@@ -606,8 +608,8 @@ export default function PackageDetail({
                                     <CreditCard className="w-4 h-4 text-gold" />
                                 </div>
                                 <div>
-                                    <p className="text-stone-800 text-sm font-medium mb-1">20% Deposit</p>
-                                    <p className="text-stone-500 text-xs leading-relaxed">Confirms your journey and secures accommodation, transport, and experiences.</p>
+                                    <p className="text-stone-800 text-sm font-medium mb-1">{sections[0].title}</p>
+                                    <p className="text-stone-500 text-xs leading-relaxed">{sections[0].body}</p>
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">
@@ -615,8 +617,8 @@ export default function PackageDetail({
                                     <Clock className="w-4 h-4 text-gold" />
                                 </div>
                                 <div>
-                                    <p className="text-stone-800 text-sm font-medium mb-1">Balance Due</p>
-                                    <p className="text-stone-500 text-xs leading-relaxed">The remaining balance is payable 14 days prior to departure or as otherwise stated in your booking confirmation.</p>
+                                    <p className="text-stone-800 text-sm font-medium mb-1">{sections[1].title}</p>
+                                    <p className="text-stone-500 text-xs leading-relaxed">{sections[1].body}</p>
                                 </div>
                             </div>
                             <div className="flex items-start gap-3">

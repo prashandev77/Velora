@@ -456,3 +456,19 @@ section {
 .avelora-logo-nav--hero #travel :is(path, polygon).av-cls-15 {
   fill: #ffffff !important;
 }
+.social-links a, .avelora .columns .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  transition: background .2s, color .2s, transform .2s;
+}
+.social-links a:is(:hover,:focus-visible), .avelora .columns .social-links a:is(:hover,:focus-visible) {
+  background: #efc78b;
+  color: #12333b;
+  transform: translateY(-2px);
+}

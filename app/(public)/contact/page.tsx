@@ -1,3 +1,4 @@
+import {SocialLinks} from '@/components/Social';
 import Image from 'next/image';
 import { Mail, Phone, MapPin, ChevronRight, Globe } from 'lucide-react';
 import Link from 'next/link';
@@ -72,6 +73,7 @@ export default function ContactPage() {
                             </div>
                         </div>
 
+                        <SocialLinks />
                         {/* Design Journey CTA */}
                         <div className="bg-white border border-stone-200 rounded-2xl p-8 shadow-sm">
                             <h3 className="font-heading text-xl font-bold text-stone-900 mb-2">

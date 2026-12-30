@@ -7,6 +7,7 @@ import { ChevronRight, SquarePen, MailPlus, ExternalLink } from 'lucide-react';
 const sections: Record<string, string> = {
   'guide-hub': 'Guide Hub',
   'email-marketing': 'Email Marketing',
+  settings: 'Website settings',
   bookings: 'Bookings',
   packages: 'Packages',
 };
