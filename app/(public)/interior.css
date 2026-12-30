@@ -1,0 +1,346 @@
+.travel-pages {
+  --color-stone-900: #142f37;
+  --color-stone-800: #1c4147;
+  --color-stone-700: #2b4e51;
+  --color-stone-600: #435b5d;
+  --color-stone-500: #53686a;
+  --color-stone-200: #d9dbd4;
+  --color-stone-100: #e9e8de;
+  --color-stone-50: #f6f4ed;
+  --color-sand: #faf8f2;
+  --color-deep: #f8f4e9;
+  --color-gold: #936228;
+  --color-gold-dark: #64451f;
+  --color-gold-light: #eac384;
+  font:
+    400 16px/1.65 'Avelora Sans',
+    sans-serif;
+  color: #142f37;
+  background: #faf8f2;
+  min-height: 100svh;
+}
+.travel-pages section {
+  scroll-margin-top: 78px;
+  content-visibility: visible;
+}
+.travel-pages :is(h1, h2, h3) {
+  font-family: 'Avelora Display', Georgia, serif;
+  letter-spacing: -0.033em;
+  font-weight: 400;
+  text-wrap: balance;
+  line-height: 1.06;
+}
+.travel-pages h1 {
+  font-size: clamp(3rem, 5.25vw, 6.5rem);
+  overflow-wrap: anywhere;
+}
+.travel-pages h2 {
+  font-size: clamp(2rem, 3.2vw, 4.3rem);
+}
+.travel-pages h3 {
+  font-size: clamp(1.5rem, 2vw, 2.15rem);
+}
+.travel-pages :is(h1, h2) .text-gold {
+  font:
+    italic 500 1em/0.98 'Avelora Italic',
+    serif;
+}
+.travel-pages
+  .bg-white:not(
+    .border,
+    .shadow-sm,
+    .shadow-md,
+    .shadow-lg,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl,
+    input,
+    textarea,
+    select,
+    button,
+    a
+  ),
+.travel-pages [class~='bg-[#faf7f2]'] {
+  background: #faf8f2;
+}
+.travel-pages :is(.rounded-2xl, .rounded-3xl) {
+  border-radius: 13px;
+}
+.travel-pages :is(.shadow-sm, .shadow-md, .shadow-lg) {
+  box-shadow: 0 12px 40px #1636350b;
+}
+.travel-pages :is([data-slot='button'], a.bg-gold) {
+  border-radius: 32px;
+  letter-spacing: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+.travel-pages :is([data-variant='gold'], a.bg-gold, .journey-detail span.bg-gold) {
+  color: #142f37;
+  background: linear-gradient(115deg, #f9e0b4, #eac384);
+  box-shadow: none;
+  border: 1px solid #d7ac64;
+}
+.travel-pages [data-variant='onyx'] {
+  color: white;
+  background: #16383d;
+  border: 1px solid #16383d;
+}
+.travel-pages [data-slot='button']:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px #102f3917;
+}
+.travel-pages :is(input:not([type='checkbox']), textarea, select) {
+  border-radius: 8px;
+  background: #fffefa;
+  color: #142f37;
+  border-color: #ccd3ca;
+  font-weight: 400;
+}
+.travel-pages :is(input, select, textarea):focus {
+  outline: 2px solid #dbad68;
+  outline-offset: 2px;
+}
+.travel-pages :is(.island-hero, .policy-hero, .category-hero, .planner-hero) {
+  background-color: #122f37;
+  color: #fff;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.travel-pages .island-hero {
+  padding: clamp(150px, 14vw, 230px) 0 clamp(72px, 8vw, 135px);
+  background-size: cover;
+  background-position: center;
+}
+.travel-pages .island-hero:before,
+.travel-pages .policy-hero:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#071d29b8, #061c29a3);
+  z-index: -1;
+}
+.travel-pages .island-hero.ceylon {
+  background-image: url('/Photos/Hero Slide Photo 1 Sigiriya.jpeg');
+}
+.travel-pages .island-hero.island-sea {
+  background-image: url('/images/maldives-beach.jpg');
+}
+.travel-pages .island-hero.island-tea {
+  background-image: url('/images/tea-plantation.jpg');
+}
+.travel-pages .island-hero.journal {
+  background-image: url('/Photos/Other sections/Destination Ella.jpeg');
+  padding-inline: 24px;
+}
+.travel-pages
+  :is(
+    .island-hero,
+    .planner-hero,
+    .category-hero,
+    .policy-hero,
+    .journey-detail > section:first-child,
+    .payment-page > section:first-child
+  ) {
+  --color-gold: #ffda9f;
+  --color-stone-500: #ebefed;
+  --color-stone-400: #e0e6e2;
+}
+.travel-pages :is(.island-hero, .planner-hero, .category-hero) h1 {
+  color: white;
+}
+.travel-pages .category-hero {
+  --color-deep: #0b2c37;
+  --color-ocean: #285056;
+  --color-sand: #fff9ec;
+}
+.travel-pages .category-hero > div:first-child > div:first-child {
+  opacity: 0.65;
+}
+.travel-pages .category-hero > div:first-child > div:last-child {
+  background: #091e2a9c;
+}
+.travel-pages .policy-hero {
+  background: linear-gradient(110deg, #071a26, #163e44);
+}
+.travel-pages .policy-hero > div.absolute {
+  display: none;
+}
+.travel-pages .policy-hero:before {
+  background: url('/images/tea-plantation.jpg') center/cover;
+  opacity: 0.18;
+}
+.travel-pages .policy-page .prose {
+  max-width: 850px;
+  background: white;
+  border: 1px solid #e8e4da;
+  border-radius: 15px;
+  padding: clamp(22px, 4vw, 65px);
+}
+.travel-pages .policy-page {
+  padding-inline: 18px;
+}
+.travel-pages .policy-page h2 {
+  font-size: clamp(28px, 2.5vw, 38px);
+}
+.travel-pages .planner-hero {
+  padding-bottom: 68px;
+  background:
+    linear-gradient(90deg, #0c2937d9, #0f373ec7),
+    url('/images/luxury-hero.jpg') center/cover;
+}
+.travel-pages .planner-hero + section {
+  padding-top: 40px;
+}
+.travel-pages .booking-flow {
+  padding-top: 128px;
+}
+.travel-pages :is(.payment-page, .journey-detail) > section:first-child {
+  min-height: max(570px, 72svh);
+}
+.travel-pages :is(.payment-page, .journey-detail) > section:first-child > img {
+  animation: scenic-view 1.6s ease-out both;
+}
+@keyframes scenic-view {
+  from {
+    transform: scale(1.06);
+    filter: brightness(0.7);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+.travel-pages .journal-article {
+  padding-bottom: 75px;
+}
+.travel-pages .journal-article > a:first-child {
+  background: #fffaf2;
+  color: #16383d;
+  padding: 9px 18px;
+  border-radius: 50px;
+  box-shadow: 0 4px 18px #061c2912;
+}
+.travel-pages .journal-article h1 {
+  font-size: clamp(36px, 4vw, 60px);
+}
+.travel-pages .guide-content {
+  font-size: 17px;
+  line-height: 1.85;
+  color: #354f52;
+}
+.travel-pages :is(.about-page, .contact-page, .collection-page) {
+  padding-top: clamp(125px, 11vw, 178px);
+}
+.travel-pages .about-page .aspect-\[21\/9\] {
+  border-radius: 48% 48% 12px 12px/25% 25% 12px 12px;
+}
+.travel-pages .about-page #responsible-travel {
+  border-block: 1px solid #d8dbcd;
+  padding-block: 46px;
+  scroll-margin-top: 82px;
+}
+.travel-pages .contact-page a:is([href^='tel'], [href^='mailto']) {
+  color: #855621;
+  overflow-wrap: anywhere;
+}
+.travel-pages .contact-page #faq {
+  min-height: auto;
+  padding: 78px 0;
+  margin-top: 75px;
+}
+.travel-pages .collection-page > div {
+  max-width: 1320px;
+}
+.travel-pages .collection-page > div > div:first-child {
+  margin-bottom: 30px;
+}
+.travel-pages .collection-filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.travel-pages .collection-filters button {
+  font-size: 14px;
+  border-radius: 30px;
+  padding: 9px 20px;
+  border: 1px solid #12323740;
+  text-transform: capitalize;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.travel-pages .collection-filters button:is([aria-pressed='true'], :hover) {
+  color: white;
+  background: #142f37;
+}
+.travel-pages .collection-page .collection-filters + div > div > a {
+  background: white;
+  border: 1px solid #dfded4;
+}
+.travel-pages .collection-page .collection-filters + div > div > a:hover {
+  box-shadow: 0 18px 48px #14394115;
+}
+.travel-pages .collection-page .collection-filters + div h2 {
+  font-size: clamp(35px, 3.7vw, 55px);
+}
+@media (min-width: 900px) {
+  .travel-pages .collection-page .collection-filters + div > div:nth-child(even) > a {
+    flex-direction: row-reverse;
+  }
+  .travel-pages .collection-page .collection-filters + div > div > a > div:first-child {
+    width: 44%;
+  }
+  .travel-pages .ceylon + section a:nth-child(even) > div > div:first-child {
+    order: 2;
+  }
+}
+@media (max-width: 700px) {
+  .travel-pages .collection-filters {
+    gap: 6px;
+  }
+  .travel-pages .collection-filters button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .travel-pages .policy-page h1 {
+    font-size: 39px;
+  }
+  .travel-pages :is(input, textarea, select) {
+    font-size: 16px;
+  }
+  .travel-pages .journey-detail h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+  .travel-pages .planner-hero + section > div > div {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .travel-pages
+    :is(
+      .collection-page,
+      .contact-page,
+      .about-page,
+      .island-hero,
+      .planner-hero,
+      .journal-article,
+      .booking-flow,
+      .policy-page
+    )
+    h1 {
+    animation: travel-title 0.7s ease-out both;
+  }
+  @keyframes travel-title {
+    from {
+      opacity: 0.3;
+      translate: 0 14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0;
+    }
+  }
+}

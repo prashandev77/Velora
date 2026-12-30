@@ -1,6 +1,6 @@
 export default function BookingTermsPage() {
     return (
-        <main className="min-h-screen bg-[#faf7f2] pt-28 pb-20">
+        <main className="policy-page min-h-screen bg-[#faf7f2] pt-28 pb-20">
             <div className="max-w-4xl mx-auto px-6 md:px-12 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-stone-100">
                 <span className="text-gold text-xs md:text-sm font-medium uppercase tracking-[0.25em] mb-4 block">
                     LEGAL

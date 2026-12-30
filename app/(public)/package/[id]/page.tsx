@@ -18,16 +18,8 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { getAllPackages, getPackageById, getPackageRouteParams } from '@/lib/data';
+import { getAllPackages, getPackageById } from '@/lib/data';
 import Timeline from '@/components/Timeline';
-
-// Generate static paths for all packages
-export async function generateStaticParams() {
-    const routeParams = await getPackageRouteParams();
-    return routeParams.map((pkg) => ({
-        id: pkg.id,
-    }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -91,7 +83,7 @@ export default async function PackageDetailPage({
     const otherPackages = allPkgs.filter((p) => p.id !== id && validPackageIds.includes(p.id));
 
     return (
-        <div className="min-h-screen bg-[#faf7f2]">
+        <div className="journey-detail min-h-screen bg-[#faf7f2]">
             {/* Hero Banner */}
             <div className="relative h-[65vh] min-h-[550px] overflow-hidden">
                 <div

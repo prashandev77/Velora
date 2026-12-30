@@ -1,5 +1,6 @@
 'use client';
 
+import {useSettings} from '@/components/Social';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -71,6 +72,7 @@ const steps = [
 ];
 
 export default function BookClient({ packId: _packId, pkg }: { packId: string, pkg: Package }) {
+    const {methods}=useSettings();
     const router = useRouter();
     const [currentStep, setCurrentStep] = useState(1);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -266,7 +268,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
     }
 
     return (
-        <div className="min-h-screen bg-[#faf7f2] py-24 px-6 relative">
+        <div className="booking-flow min-h-screen bg-[#faf7f2] py-24 px-6 relative">
             {/* Background */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-20 -right-40 w-96 h-96 bg-stone-100 rounded-full blur-[120px]" />
@@ -583,8 +585,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
                                         <Sparkles className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" />
                                         <p className="text-stone-600 text-xs leading-relaxed">
                                             A dedicated travel designer will be assigned to your journey.
-                                            Payment will be arranged directly with your designer via
-                                            secure bank transfer or card payment.
+                                            Payment will be arranged directly with your designer. Available methods include {methods.join(', ')}.
                                         </p>
                                     </div>
                                 </div>

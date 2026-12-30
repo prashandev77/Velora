@@ -29,7 +29,7 @@ export default function DestinationsPage() {
     return (
         <>
             {/* Hero */}
-            <section className="relative pt-32 pb-20 bg-[#faf7f2] overflow-hidden">
+            <section className="island-hero ceylon relative pt-32 pb-20 bg-[#faf7f2] overflow-hidden">
                 <div className="absolute -top-40 -right-40 w-96 h-96 bg-gold/8 rounded-full blur-[140px]" />
                 <div className="relative max-w-4xl mx-auto px-6 text-center">
                     <span className="text-gold text-sm font-medium tracking-[0.3em] uppercase">

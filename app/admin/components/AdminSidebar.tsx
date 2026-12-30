@@ -5,12 +5,16 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import Image from 'next/image';
 import {
+    Settings,
+    KeyRound,
     LayoutDashboard,
     Package,
     CalendarCheck,
     LogOut,
     ExternalLink,
     User,
+    Menu,
+    X,
     Loader2,
     BookOpen,
     FolderOpen,
@@ -42,6 +46,8 @@ const mainNav: NavItem[] = [
     { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/admin/bookings', label: 'Bookings', icon: CalendarCheck },
     { href: '/admin/packages', label: 'Packages', icon: Package },
+    { href: '/admin/settings', label: 'Website settings', icon: Settings },
+    { href: '/admin/change-password', label: 'Change password', icon: KeyRound },
 ];
 
 const navGroups: NavGroup[] = [
@@ -77,11 +83,12 @@ const tabs: NavItem[] = [
 
 export default function AdminSidebar({ userEmail }: { userEmail: string }) {
     const pathname = usePathname();
+    const [menuOpen,setMenuOpen] = useState(false);
     const [signingOut, setSigningOut] = useState(false);
     const [showConfirm, setShowConfirm] = useState(false);
 
     const isActive = (href: string) =>
-        href === '/admin' ? pathname === '/admin' : pathname.startsWith(href);
+        href === '/admin' || href === '/admin/guide-hub' ? pathname === href : pathname === href || pathname.startsWith(href+'/');
 
     const isGroupActive = (basePath: string) => pathname.startsWith(basePath);
 
@@ -128,7 +135,7 @@ export default function AdminSidebar({ userEmail }: { userEmail: string }) {
                     <span className="text-[10px] text-gray-400 font-semibold uppercase tracking-[0.15em] bg-gray-100 px-2 py-0.5 rounded-md">Admin</span>
                 </div>
 
-                {/* ── Nav ── */}
+                <span className="nav-caption">Workspace</span>
                 <nav className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
                     {/* Main nav items */}
                     {mainNav.map(({ href, label, icon: Icon }) => {
@@ -151,7 +158,7 @@ export default function AdminSidebar({ userEmail }: { userEmail: string }) {
                     {/* Nav groups */}
                     {navGroups.map((group) => (
                         <SidebarGroup
-                            key={group.basePath}
+                            key={group.basePath+String(isGroupActive(group.basePath))}
                             group={group}
                             isGroupActive={isGroupActive(group.basePath)}
                             isItemActive={isActive}
@@ -211,10 +218,14 @@ export default function AdminSidebar({ userEmail }: { userEmail: string }) {
                         />
                         <span className="text-[9px] text-gray-400 font-semibold uppercase tracking-widest bg-gray-100 px-1.5 py-0.5 rounded">Admin</span>
                     </div>
-                    <div className="w-8 h-8 rounded-full bg-gray-900 flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">{initial}</span>
-                    </div>
+                    <button type="button" aria-label="Admin navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="p-2">
+                       {menuOpen ? <X size={22}/> : <Menu size={22}/>}
+                    </button>
                 </div>
+                {menuOpen && <nav className="workspace-mobile">
+                    {[...mainNav,...navGroups.flatMap(g=>g.items)].map(({href,label,icon:Icon})=>
+                        <Link href={href} key={href} onClick={()=>setMenuOpen(false)}><Icon size={17}/>{label}</Link>)}
+                </nav>}
             </header>
 
             {/* ════════════════════════════════════════
@@ -223,7 +234,8 @@ export default function AdminSidebar({ userEmail }: { userEmail: string }) {
             <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-gray-200">
                 <div className="flex items-center">
                     {tabs.map(({ href, label, icon: Icon }) => {
-                        const active = isActive(href);
+                        const active = label === 'Guides' ? isGroupActive('/admin/guide-hub') :
+                            label === 'Email' ? isGroupActive('/admin/email-marketing') : isActive(href);
                         const isSignOut = href === '/admin/profile';
 
                         if (isSignOut) {
@@ -272,7 +284,7 @@ function SidebarGroup({
     return (
         <div className="mt-2">
             <button
-                onClick={() => setOpen(!open)}
+                aria-expanded={open} onClick={() => setOpen(!open)}
                 className={`w-full group flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-150 ${
                     isGroupActive
                         ? 'text-gray-900'

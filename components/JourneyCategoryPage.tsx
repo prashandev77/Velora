@@ -29,7 +29,7 @@ export default async function JourneyCategoryPage({
     return (
         <>
             {/* Hero */}
-            <section className="relative pt-32 pb-24 bg-deep overflow-hidden">
+            <section className="category-hero relative pt-32 pb-24 bg-deep overflow-hidden">
                 <div className="absolute inset-0">
                     <div
                         className="absolute inset-0 bg-cover bg-center opacity-20"

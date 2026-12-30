@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function PrivacyPolicyPage() {
     return (
-        <main className="min-h-screen bg-white pt-32 pb-24">
+        <main className="policy-page min-h-screen bg-white pt-32 pb-24">
             <div className="max-w-3xl mx-auto px-6 md:px-12 prose prose-stone prose-headings:font-heading prose-a:text-gold hover:prose-a:text-gold/80">
                 <h1 className="text-3xl md:text-5xl font-bold text-stone-900 mb-8 font-heading tracking-tight">{privacyPageContent.heading}</h1>
                 

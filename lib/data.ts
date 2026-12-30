@@ -12,7 +12,6 @@ function getPublicSupabase(): SupabaseClient | null {
 }
 
 const PACKAGE_COLUMNS = 'id,slug,category,title,location,days,price_from_aud,image_url,tag,subtitle,travel_style,description,accommodation,highlights,why_special,perfect_for,route,route_coords,included,not_included,itinerary,gallery_images,is_active,created_at';
-const PACKAGE_ROUTE_COLUMNS = 'id,slug,category';
 
 type DbPackage = {
     id: string;
@@ -135,27 +134,6 @@ export async function getPackageById(id: string): Promise<Package | undefined> {
         },
         ['active-package-by-id', id],
         { revalidate: 300, tags: ['packages', `package-${id}`] }
-    );
-    return getCached();
-}
-
-export async function getPackageRouteParams(): Promise<Array<{ id: string; slug: string; category: string }>> {
-    const getCached = unstable_cache(
-        async () => {
-            const supabase = getPublicSupabase();
-            if (!supabase) {
-                console.error('[lib/data] Supabase env missing');
-                return [];
-            }
-            const { data } = await supabase
-                .from('packages')
-                .select(PACKAGE_ROUTE_COLUMNS)
-                .eq('is_active', true)
-                .order('created_at', { ascending: true });
-            return (data || []) as Array<{ id: string; slug: string; category: string }>;
-        },
-        ['packages-route-params'],
-        { revalidate: 300, tags: ['packages'] }
     );
     return getCached();
 }

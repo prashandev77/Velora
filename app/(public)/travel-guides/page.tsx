@@ -49,7 +49,7 @@ export default async function GuideHubPage({ searchParams }: { searchParams: Pro
     return (
         <div className="bg-sand min-h-screen">
             {/* Hero */}
-            <section className="pt-32 md:pt-40 pb-12 md:pb-16 px-6">
+            <section className="island-hero journal pt-32 md:pt-40 pb-12 md:pb-16 px-6">
                 <div className="max-w-4xl mx-auto text-center">
                     <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-4">Travel Insights</p>
                     <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-6">
