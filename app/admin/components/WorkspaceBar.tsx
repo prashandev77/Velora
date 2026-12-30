@@ -8,6 +8,7 @@ const sections: Record<string, string> = {
   'guide-hub': 'Guide Hub',
   'email-marketing': 'Email Marketing',
   settings: 'Website settings',
+  'change-password': 'Change password',
   bookings: 'Bookings',
   packages: 'Packages',
 };

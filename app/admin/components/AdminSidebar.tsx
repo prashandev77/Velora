@@ -6,6 +6,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import {
     Settings,
+    KeyRound,
     LayoutDashboard,
     Package,
     CalendarCheck,
@@ -46,6 +47,7 @@ const mainNav: NavItem[] = [
     { href: '/admin/bookings', label: 'Bookings', icon: CalendarCheck },
     { href: '/admin/packages', label: 'Packages', icon: Package },
     { href: '/admin/settings', label: 'Website settings', icon: Settings },
+    { href: '/admin/change-password', label: 'Change password', icon: KeyRound },
 ];
 
 const navGroups: NavGroup[] = [
