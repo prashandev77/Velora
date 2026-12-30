@@ -7,7 +7,7 @@ import FAQ from '@/components/FAQ';
 
 export default function ContactPage() {
     return (
-        <main className="min-h-screen bg-[#faf7f2] pt-28 pb-20">
+        <main className="contact-page min-h-screen bg-[#faf7f2] pt-28 pb-20">
             <div className="max-w-6xl mx-auto px-6 md:px-12">
                 <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
 

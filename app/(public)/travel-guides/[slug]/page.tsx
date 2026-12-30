@@ -86,7 +86,7 @@ export default async function GuideDetailPage({ params }: { params: Promise<{ sl
             )}
 
             {/* Content */}
-            <article className={`max-w-3xl mx-auto px-6 ${guide.featured_image ? '-mt-20 relative z-10' : 'pt-32 md:pt-40'}`}>
+            <article className={`journal-article max-w-3xl mx-auto px-6 ${guide.featured_image ? '-mt-20 relative z-10' : 'pt-32 md:pt-40'}`}>
                 {/* Back Link */}
                 <Link
                     href="/travel-guides"

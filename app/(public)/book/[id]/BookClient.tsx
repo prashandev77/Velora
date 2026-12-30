@@ -266,7 +266,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
     }
 
     return (
-        <div className="min-h-screen bg-[#faf7f2] py-24 px-6 relative">
+        <div className="booking-flow min-h-screen bg-[#faf7f2] py-24 px-6 relative">
             {/* Background */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-20 -right-40 w-96 h-96 bg-stone-100 rounded-full blur-[120px]" />

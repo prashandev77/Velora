@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { getAllPackages, toPackageCard, getPackageRouteParams } from '@/lib/data';
+import { getAllPackages, toPackageCard } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import PackageDetail from './PackageDetail';
 
@@ -12,14 +12,6 @@ const getJourney = cache(async (category: string, slug: string) => {
 
 interface PageProps {
     params: Promise<{ category: string; slug: string }>;
-}
-
-export async function generateStaticParams() {
-    const routeParams = await getPackageRouteParams();
-    return routeParams.map((p) => ({
-        category: p.category,
-        slug: p.slug,
-    }));
 }
 
 export async function generateMetadata({ params }: PageProps) {

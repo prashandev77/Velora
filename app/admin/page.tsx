@@ -87,15 +87,15 @@ export default async function AdminDashboard() {
     ];
 
     return (
-        <div className="max-w-6xl">
+        <div className="dashboard">
 
             {/* ── Page header ── */}
-            <div className="mb-8">
+            <div className="dashboard-welcome mb-8">
                 {/* Desktop */}
                 <div className="hidden lg:flex items-end justify-between">
                     <div>
                         <p className="text-gray-400 text-sm mb-1">
-                            {greeting.emoji} {greeting.text}
+                            {greeting.text}
                         </p>
                         <h1 className="text-2xl font-bold text-gray-900 font-heading tracking-tight">
                             Dashboard
@@ -123,7 +123,7 @@ export default async function AdminDashboard() {
             </div>
 
             {/* ── Stat Cards ── */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-8">
+            <div className="metrics grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-8">
                 {stats.map((s) => (
                     <Link
                         key={s.label}

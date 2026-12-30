@@ -1,3 +1,5 @@
+import './workspace.css';
+import WorkspaceBar from './components/WorkspaceBar';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/utils/supabase/server';
@@ -10,7 +12,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
     // Login page: no shell / redirect (middleware sets x-pathname)
     if (pathname === '/admin/login') {
-        return <>{children}</>;
+        return <div className="admin-signin">{children}</div>;
     }
 
     const supabase = await createClient();
@@ -24,10 +26,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
     return (
         <ToastProvider>
-            <div className="min-h-screen bg-[#f8f9fb] flex">
+            <div className="workspace min-h-screen flex">
                 <AdminSidebar userEmail={user.email ?? ''} />
-                <main className="flex-1 pt-[72px] pb-28 px-4 sm:px-6 lg:ml-64 lg:pt-8 lg:pb-10 lg:px-8 overflow-y-auto min-h-screen">
-                    <div className="w-full max-w-7xl mx-auto">{children}</div>
+                <main className="min-w-0 flex-1 pt-[72px] pb-28 px-4 sm:px-6 lg:ml-64 lg:pt-8 lg:pb-10 lg:px-8 overflow-y-auto min-h-screen">
+                    <div className="w-full max-w-7xl mx-auto"><WorkspaceBar/>{children}</div>
                 </main>
             </div>
         </ToastProvider>

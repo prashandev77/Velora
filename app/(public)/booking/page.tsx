@@ -32,7 +32,7 @@ const sections = bookingPageContent.sections.map((s, i) => ({ icon: sectionIcons
 
 export default function BookingPage() {
     return (
-        <div className="min-h-screen bg-white">
+        <div className="payment-page min-h-screen bg-white">
             {/* ── Hero Banner ── */}
             <section className="relative min-h-[60vh] flex items-end overflow-hidden">
                 <Image

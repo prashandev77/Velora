@@ -1,5 +1,6 @@
 'use client';
 
+import {useState} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -8,8 +9,11 @@ import { journeysPageContent } from '@/lib/content';
 import type { PackageCard } from '@/lib/data';
 
 export default function JourneysClient({ packages }: { packages: PackageCard[] }) {
+    const [filter, setFilter] = useState('All');
+    const categories = ['All', ...new Set(packages.map(pkg => pkg.category))];
+    const visible = packages.filter(pkg => filter === 'All' || pkg.category === filter);
     return (
-        <main className="min-h-screen bg-white pt-28 pb-20">
+        <main className="collection-page min-h-screen bg-white pt-28 pb-20">
             <div className="max-w-6xl mx-auto px-6 md:px-12">
                 {/* Header */}
                 <div className="text-center mb-14 md:mb-18">
@@ -44,9 +48,17 @@ export default function JourneysClient({ packages }: { packages: PackageCard[] }
                     </motion.p>
                 </div>
 
+                <div className="collection-filters" aria-label="Journey categories">
+                    {categories.map(category => (
+                        <button type="button" key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>
+                            {category === 'All' ? 'All journeys' : category}
+                        </button>
+                    ))}
+                </div>
+                {!visible.length && <p role="status">No journeys available at the moment.</p>}
                 {/* Journey Cards */}
                 <div className="space-y-6 md:space-y-8">
-                    {packages.map((pkg, i) => (
+                    {visible.map((pkg, i) => (
                         <motion.div
                             key={pkg.id}
                             initial={{ opacity: 0, y: 20 }}

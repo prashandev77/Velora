@@ -1,14 +1,15 @@
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import WhatsAppButton from '@/components/WhatsAppButton';
+import { InteriorHeader, Foot } from '@/components/home/Chrome';
+import '@/components/home/atelier.css';
+import './interior.css';
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
-    return (
-        <>
-            <Navbar />
-            <main>{children}</main>
-            <Footer />
-            <WhatsAppButton />
-        </>
-    );
+  return (
+    <>
+      <InteriorHeader />
+      <div className="travel-pages">{children}</div>
+      <div className="avelora">
+        <Foot />
+      </div>
+    </>
+  );
 }

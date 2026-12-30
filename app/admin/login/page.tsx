@@ -51,7 +51,11 @@ export default function AdminLoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col pt-32 pb-12 px-4 items-center sm:px-6 lg:px-8">
+        <div className="login-screen">
+            <div className="login-scenery">
+                <Image src="/Photos/Hero Slide Photo 1 Sigiriya.jpeg" fill priority sizes="(max-width: 850px) 100vw, 55vw" alt="" />
+                <div><span>Avelora Travel</span><p>Designed <em>Around You</em></p></div>
+            </div>
             <div className="relative w-full max-w-md">
                 {/* Logo Section */}
                 <div className="flex flex-col items-center mb-10">
@@ -79,13 +83,13 @@ export default function AdminLoginPage() {
                     <form onSubmit={handleLogin} className="space-y-5">
                         {/* Email */}
                         <div>
-                            <label className="text-gray-600 text-[11px] font-bold mb-2 block uppercase tracking-wider">
+                            <label htmlFor="login-email" className="text-gray-600 text-[11px] font-bold mb-2 block uppercase tracking-wider">
                                 Email Address
                             </label>
                             <div className="relative">
                                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
-                                    type="email"
+                                    type="email" id="login-email" autoComplete="username"
                                     required
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
@@ -97,13 +101,13 @@ export default function AdminLoginPage() {
 
                         {/* Password */}
                         <div>
-                            <label className="text-gray-600 text-[11px] font-bold mb-2 block uppercase tracking-wider">
+                            <label htmlFor="login-password" className="text-gray-600 text-[11px] font-bold mb-2 block uppercase tracking-wider">
                                 Password
                             </label>
                             <div className="relative">
                                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                                 <input
-                                    type={showPassword ? 'text' : 'password'}
+                                    id="login-password" autoComplete="current-password" type={showPassword ? 'text' : 'password'}
                                     required
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}

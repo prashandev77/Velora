@@ -1,0 +1,414 @@
+.workspace,
+.admin-signin {
+  --color-gray-900: #102f39;
+  --color-gray-800: #1c4648;
+  --color-gray-700: #2f5052;
+  --color-gray-600: #426061;
+  --color-gray-500: #526767;
+  --color-gray-400: #667978;
+  --color-gray-300: #859493;
+  --color-gray-200: #daded5;
+  --color-gray-100: #e7ebe4;
+  --color-gray-50: #f6f7f2;
+  --color-blue-600: #225f65;
+  --color-blue-500: #287a7b;
+  --color-blue-50: #e3f1ec;
+  --color-purple-600: #7f572c;
+  --color-purple-50: #f7eedc;
+  --primary: #163c42;
+  --border: #d7ddd5;
+  --ring: #317676;
+  background: #f6f5ee;
+  color: #143338;
+  font-family: 'Avelora Sans', sans-serif;
+}
+.workspace button,
+.admin-signin button {
+  cursor: pointer;
+}
+.workspace :is(h1, h2, h3, h4),
+.admin-signin h1 {
+  font-family: 'Avelora Sans', sans-serif;
+}
+.workspace main h1,
+.admin-signin h1 {
+  font:
+    400 clamp(35px, 3.3vw, 54px)/1.08 'Avelora Display',
+    Georgia,
+    serif;
+  letter-spacing: -0.034em;
+}
+.workspace main h2 {
+  font-size: 19px;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+}
+.workspace main .font-heading:not(h1) {
+  font-family: 'Avelora Sans', sans-serif;
+}
+.workspace aside {
+  background: linear-gradient(165deg, #12373e, #09232c);
+  color: #f8f6ed;
+  border: none;
+}
+.workspace aside > div:first-child,
+.workspace > header > div:first-child > div:first-child {
+  background: #fffdf6;
+  color: #132f36;
+}
+.workspace aside > div:first-child img {
+  height: 68px;
+}
+.workspace aside > div:first-child {
+  padding: 15px 24px;
+  justify-content: space-between;
+  border-bottom: 3px solid #dcb477;
+}
+.workspace .nav-caption {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #edc988;
+  letter-spacing: 0.21em;
+  padding: 26px 24px 0;
+}
+.workspace aside nav {
+  padding-top: 13px;
+}
+.workspace aside nav :is(a, button),
+.workspace aside a[target] {
+  color: #deebe6;
+  border-radius: 9px;
+}
+.workspace aside :is(a, button):not(:hover) > svg {
+  color: inherit;
+}
+.workspace aside nav :is(a, button):hover,
+.workspace aside a[target]:hover {
+  background: #ffffff14;
+  color: white;
+}
+.workspace aside nav a.bg-gray-900 {
+  background: #eac384;
+  color: #122f39;
+}
+.workspace aside nav a.bg-gray-900 svg {
+  color: inherit;
+}
+.workspace aside nav button.text-gray-900 {
+  color: #edc988;
+}
+.workspace aside :is(.border-t, .border-l) {
+  border-color: #ffffff26;
+}
+.workspace aside > div:last-child > .bg-gray-50 {
+  background: #ffffff0e;
+  border-color: #ffffff23;
+}
+.workspace aside > div:last-child p {
+  color: #eee8d8;
+}
+.workspace > main {
+  padding-top: 0;
+  min-width: 0;
+  overflow-x: clip;
+}
+.workspace-bar,
+.workspace-bar > *,
+.workspace-bar a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.workspace-bar {
+  padding-block: 19px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #d9ded5;
+  margin-bottom: 30px;
+  font-size: 13px;
+}
+.workspace-bar nav a {
+  color: #617575;
+}
+.workspace-bar > div a {
+  border-radius: 7px;
+  padding: 9px 12px;
+  background: white;
+  border: 1px solid #e0e1d9;
+  transition: 0.22s;
+}
+.workspace-bar a:hover {
+  color: #885619;
+  border-color: #c39750;
+  translate: 0 -2px;
+}
+.workspace main :is(.rounded-2xl, .rounded-3xl).bg-white {
+  border-color: #dcdfd6;
+  border-radius: 14px;
+  box-shadow: 0 6px 19px #082b3205;
+}
+.workspace main :is(button, a).bg-gray-900 {
+  box-shadow: none;
+  border-radius: 30px;
+  transition: 0.25s;
+}
+.workspace main :is(button, a).bg-gray-900:hover {
+  background: #235861;
+  translate: 0 -1px;
+}
+.workspace main :is(input, select, textarea):not([type='checkbox'], [type='radio'], [type='file']) {
+  background-color: #fffefa;
+  border-color: #d4dcd2;
+  border-radius: 9px;
+}
+.workspace main :is(input, select, textarea):focus,
+.admin-signin input:focus {
+  outline: 2px solid #cba869;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.workspace table thead {
+  background: #eff2eb;
+}
+.workspace table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #4b6465;
+}
+.workspace table tbody tr {
+  transition: background 0.22s;
+}
+.workspace table tbody tr:hover {
+  background: #faf6ea;
+}
+.dashboard-welcome {
+  position: relative;
+  background:
+    linear-gradient(90deg, #0d2e39 12%, #0f363977 100%),
+    url('/Photos/Hero Slide Photo 1 Sigiriya.jpeg') center 46% / cover;
+  padding: 36px 30px;
+  border-radius: 16px;
+}
+.dashboard-welcome :is(h1, p) {
+  color: #fff !important;
+}
+.dashboard-welcome p {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4d7a0 !important;
+}
+.dashboard-welcome .bg-gray-900 {
+  color: #102f39;
+  background: #eac384;
+}
+.dashboard-welcome .bg-gray-900:hover {
+  color: #fff;
+}
+.workspace .metrics a {
+  transition:
+    translate 0.3s,
+    border-color 0.3s;
+}
+.workspace .metrics a:hover {
+  translate: 0 -4px;
+  border-color: #bf994f;
+}
+.workspace .metrics p.font-heading {
+  font:
+    400 42px/1 'Avelora Display',
+    serif;
+}
+.workspace .metrics .text-gray-300 {
+  color: #637775;
+}
+.workspace-mobile {
+  max-height: 75dvh;
+  overflow: auto;
+  padding: 8px 18px 20px;
+  background: #123640;
+  color: white;
+}
+.workspace-mobile a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 8px;
+  font-size: 14px;
+  border-bottom: 1px solid #ffffff26;
+}
+.workspace > header {
+  background: #fffdf6;
+}
+.workspace > nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.workspace > nav :is(button, a) {
+  min-width: 0;
+  padding-inline: 2px;
+  white-space: nowrap;
+}
+.workspace > nav .text-gray-300,
+.workspace > nav button {
+  color: #546968;
+}
+.login-screen {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100svh;
+  align-items: center;
+  gap: 6vw;
+  padding-right: 6vw;
+}
+.login-scenery {
+  position: relative;
+  align-self: stretch;
+  isolation: isolate;
+  color: #fff;
+}
+.login-scenery img {
+  object-fit: cover;
+  z-index: -2;
+}
+.login-scenery:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, #082a35dd);
+  z-index: -1;
+}
+.login-scenery > div {
+  position: absolute;
+  bottom: 11%;
+  left: 10%;
+}
+.login-scenery p {
+  font:
+    400 clamp(54px, 6vw, 108px)/1.02 'Avelora Display',
+    serif;
+  letter-spacing: -0.04em;
+}
+.login-scenery em {
+  font:
+    italic 500 1em/1 'Avelora Italic',
+    serif;
+  color: #ffda9f;
+  display: block;
+}
+.login-scenery span {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 24px;
+}
+.login-screen > .relative {
+  margin: 32px auto;
+}
+.login-screen > .relative img {
+  height: 90px;
+}
+.login-screen .shadow-xl {
+  border-radius: 16px;
+  box-shadow: 0 12px 70px #102f390b;
+}
+.login-screen .bg-gray-50 {
+  background: #fffdf8;
+}
+.login-screen button[type='submit'] {
+  background: #153941;
+  color: white;
+  border-radius: 28px;
+}
+@media (max-width: 1023px) {
+  .workspace > main {
+    padding-top: 70px;
+  }
+  .workspace-bar {
+    padding: 8px 0 15px;
+    margin-bottom: 18px;
+  }
+  .workspace-bar > nav {
+    display: none;
+  }
+  .workspace-bar > div {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .workspace-bar > div a {
+    font-size: 12px;
+    padding: 8px 9px;
+    gap: 5px;
+  }
+  .workspace main :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .dashboard-welcome {
+    padding: 28px 22px;
+  }
+  .workspace main h1 {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 850px) {
+  .login-screen {
+    display: block;
+    padding: 0 18px 24px;
+  }
+  .login-scenery {
+    height: 23svh;
+    min-height: 155px;
+    margin-inline: -18px;
+  }
+  .login-scenery > div {
+    left: 6vw;
+    bottom: 21%;
+  }
+  .login-scenery span {
+    margin-bottom: 10px;
+  }
+  .login-scenery p {
+    font-size: 39px;
+  }
+  .login-scenery em {
+    display: inline;
+  }
+  .login-screen > .relative {
+    margin-top: 24px;
+  }
+  .login-screen > .relative img {
+    height: 64px;
+  }
+  .login-screen .mb-10 {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 410px) {
+  .workspace-bar > div a svg {
+    display: none;
+  }
+  .workspace main h1 {
+    font-size: 31px;
+  }
+  .workspace > nav span {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace main > div > .workspace-bar + *,
+  .login-screen > .relative {
+    animation: workspace-entry 0.48s ease-out;
+  }
+  @keyframes workspace-entry {
+    from {
+      opacity: 0.35;
+      translate: 0 12px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}

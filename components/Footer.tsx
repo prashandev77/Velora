@@ -5,7 +5,7 @@ import { MapPin, Mail, Phone } from 'lucide-react';
 import Logo from '@/components/Logo';
 import { footerContent } from '@/lib/content';
 
-const footerLinks = {
+export const footerLinks = {
     journeys: [
         { label: 'Our Journeys', href: '/journeys' },
         { label: 'Sri Lanka', href: '/destinations/sri-lanka' },

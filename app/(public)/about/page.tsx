@@ -12,7 +12,7 @@ const sections = aboutPageContent.sections;
 
 export default function AboutPage() {
     return (
-        <main className="min-h-screen bg-[#faf7f2] pt-28 pb-20">
+        <main className="about-page min-h-screen bg-[#faf7f2] pt-28 pb-20">
             <div className="max-w-5xl mx-auto px-6 md:px-12">
                 {/* Hero */}
                 <div className="text-center mb-16 md:mb-24">

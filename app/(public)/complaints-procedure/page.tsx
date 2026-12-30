@@ -17,7 +17,7 @@ export default function ComplaintsProcedurePage() {
     return (
         <div className="min-h-screen bg-[#faf7f2]">
             {/* ── Hero Banner ── */}
-            <section className="relative bg-stone-900 overflow-hidden">
+            <section className="policy-hero relative bg-stone-900 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900" />
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
                 <div className="absolute -top-32 -right-32 w-96 h-96 bg-gold/5 rounded-full blur-[100px]" />

@@ -1,0 +1,35 @@
+@font-face {
+  font-family: 'Avelora Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/avelora/dm-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Avelora Sans';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/avelora/dm-sans-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Avelora Sans';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/avelora/dm-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Avelora Display';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/avelora/libre-caslon-display-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Avelora Italic';
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+  src: url('/fonts/avelora/cormorant-garamond-latin-500-italic.woff2') format('woff2');
+}

@@ -96,7 +96,7 @@ export default function PackageDetail({
     }, [pkg.galleryImages]);
 
     return (
-        <div className="min-h-screen bg-white">
+        <div className="journey-detail min-h-screen bg-white">
             {/* ═══════════════════════════════════════
                1. HERO SECTION
             ═══════════════════════════════════════ */}
