@@ -232,6 +232,9 @@ export async function sendBookingEmails(data: BookingEmailData): Promise<void> {
             if (r.status === 'rejected' || r.value.error) {
                 console.error('[email] Booking notification failed', recipient,
                     r.status === 'rejected' ? 'network' : r.value.error?.name);
+            } else if (r.value.data?.id) {
+                // Provider acceptance is distinct from inbox delivery. Never log recipient addresses.
+                console.info('[email] Booking notification accepted', recipient, data.bookingRef);
             }
         });
     } catch (error) {

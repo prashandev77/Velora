@@ -24,6 +24,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
+import { isValidEmail } from '@/lib/contact-validation';
 import { createBooking } from '@/app/(public)/actions/booking';
 import TurnstileWidget from '@/components/TurnstileWidget';
 
@@ -87,6 +88,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
         travelDate: '',
         guestCount: 2,
         guestNames: ['', ''],
+        email: '',
         specialRequests: '',
     });
 
@@ -140,7 +142,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
     const validateStep2 = (): boolean => {
         const guestNames: (string | undefined)[] = formData.guestNames.map((n) => validateGuestName(n));
         const hasError = guestNames.some((e) => e !== undefined);
-        if (hasError) {
+        if (hasError || !isValidEmail(formData.email)) {
             setFieldErrors((prev) => ({ ...prev, guestNames }));
             return false;
         }
@@ -163,7 +165,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
     const validateAllForSubmit = (): boolean => {
         const travelOk = isValidTravelDate(formData.travelDate);
         const guestNames = formData.guestNames.map((n) => validateGuestName(n));
-        const guestsOk = !guestNames.some((e) => e !== undefined);
+        const guestsOk = isValidEmail(formData.email) && !guestNames.some((e) => e !== undefined);
         const requestsOk = formData.specialRequests.length <= MAX_SPECIAL_REQUESTS_LENGTH;
 
         setFieldErrors({
@@ -195,7 +197,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
             case 1:
                 return formData.travelDate !== '' && isValidTravelDate(formData.travelDate);
             case 2:
-                return formData.guestNames.every((n) => validateGuestName(n) === undefined);
+                return isValidEmail(formData.email) && formData.guestNames.every((n) => validateGuestName(n) === undefined);
             case 3:
                 return formData.specialRequests.length <= MAX_SPECIAL_REQUESTS_LENGTH;
             default:
@@ -204,11 +206,12 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
     };
 
     const handleSubmit = async () => {
+        if (isSubmitting) return;
         setSubmitError('');
         if (!validateAllForSubmit()) {
             const firstInvalid =
                 !isValidTravelDate(formData.travelDate) ? 1
-                    : formData.guestNames.some((n) => validateGuestName(n) !== undefined) ? 2
+                    : !isValidEmail(formData.email) || formData.guestNames.some((n) => validateGuestName(n) !== undefined) ? 2
                         : 3;
             setCurrentStep(firstInvalid);
             return;
@@ -217,6 +220,7 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
         try {
             const result = await createBooking({
                 packageId: pkg.id,
+                email: formData.email.trim(),
                 travelDate: formData.travelDate,
                 guestCount: formData.guestCount,
                 guestNames: formData.guestNames.map((n) => n.trim()),
@@ -431,6 +435,24 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
                                     </div>
                                 </div>
 
+                                <div className="space-y-2">
+                                    <Label htmlFor="booking-email" className="text-stone-700">Contact email *</Label>
+                                    <Input
+                                        id="booking-email"
+                                        type="email"
+                                        autoComplete="email"
+                                        maxLength={254}
+                                        required
+                                        value={formData.email}
+                                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                        aria-invalid={!!formData.email && !isValidEmail(formData.email)}
+                                        aria-describedby="booking-email-error"
+                                    />
+                                    <p id="booking-email-error" className="text-sm text-red-600" aria-live="polite">
+                                        {formData.email && !isValidEmail(formData.email) && 'Enter a valid email address.'}
+                                    </p>
+                                </div>
+
                                 {/* Guest Names */}
                                 <div className="space-y-4">
                                     <Label className="text-stone-700">Guest Names</Label>
@@ -566,6 +588,11 @@ export default function BookClient({ packId: _packId, pkg }: { packId: string, p
                                             <span className="text-stone-600">{name}</span>
                                         </div>
                                     ))}
+                                    <Separator className="bg-stone-100" />
+                                    <div className="flex flex-wrap justify-between gap-2 text-sm">
+                                        <span className="text-stone-500">Contact email</span>
+                                        <span className="break-all text-stone-900">{formData.email.trim()}</span>
+                                    </div>
                                     {formData.specialRequests && (
                                         <>
                                             <Separator className="bg-stone-100" />
