@@ -60,12 +60,17 @@ describe('BookClient', () => {
         const guestInputs = screen.getAllByPlaceholderText(/guest \d+ full name/i);
         await user.type(guestInputs[0], 'Alice');
         await user.type(guestInputs[1], 'Bob');
+        const contact = screen.getByLabelText(/contact email/i);
+        await user.type(contact, 'alice');
+        expect(screen.getAllByRole('button', { name: /next step/i }).at(-1)).toBeDisabled();
+        await user.type(contact, '@example.com');
         await user.click(screen.getAllByRole('button', { name: /next step/i }).at(-1)!);
         await user.click(screen.getAllByRole('button', { name: /next step/i }).at(-1)!);
 
         await user.click(screen.getByRole('button', { name: /confirm booking/i }));
 
         expect(createBookingMock).toHaveBeenCalledTimes(1);
+        expect(createBookingMock).toHaveBeenCalledWith(expect.objectContaining({ email: 'alice@example.com' }));
         expect(screen.getByText(/booking confirmed/i)).toBeInTheDocument();
         expect(screen.getByText(/VJ-123456/i)).toBeInTheDocument();
     });
