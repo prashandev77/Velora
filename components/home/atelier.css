@@ -940,6 +940,8 @@
   color: var(--ink);
 }
 .avelora #map {
+  /* Reserve the SVG viewBox before it loads so later anchors stay in place. */
+  aspect-ratio: 635.04 / 853;
   width: min(100%, 530px);
   margin: auto;
   position: relative;
