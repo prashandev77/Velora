@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { bookingPageContent as booking, footerContent } from './content';
+
 // The browser CSP deliberately forbids dynamic code generation.
 if (typeof window !== 'undefined') z.config({ jitless: true });
-
 
 export const platforms = [
   'Facebook',

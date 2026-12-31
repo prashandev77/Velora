@@ -149,7 +149,7 @@ export default function StartPlanning({
       }
       setIsSubmitted(true);
     } catch {
-      setSubmitError('We could not confirm your enquiry. Please check your connection and try again.');
+      setSubmitError('Something went wrong. Please try again.');
     } finally {
       setTurnstileToken(null);
       setAttempt((value) => value + 1);
