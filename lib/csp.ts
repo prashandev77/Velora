@@ -14,6 +14,6 @@ export function buildContentSecurityPolicy(nonce: string): string {
         "style-src 'self' 'unsafe-inline'",
         "connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://challenges.cloudflare.com",
         "font-src 'self' data: https:",
-        'frame-src https://challenges.cloudflare.com',
+        'frame-src https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com',
     ].join('; ');
 }

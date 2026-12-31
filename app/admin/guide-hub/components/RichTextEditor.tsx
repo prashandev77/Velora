@@ -28,6 +28,7 @@ export default function RichTextEditor({ content, onChange }: RichTextEditorProp
     const editor = useEditor({
         extensions: [
             StarterKit.configure({
+                link: false,
                 heading: { levels: [1, 2, 3] },
             }),
             Link.configure({

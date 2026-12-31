@@ -2,7 +2,9 @@
 
 import { useActionState, useState, useCallback } from 'react';
 import { saveGuide, type ActionState } from '../actions';
-// import RichTextEditor from './RichTextEditor';
+import JournalEditor, {readBlocks} from './JournalEditor';
+import MediaPicker from '../../components/MediaPicker';
+import { journalContent } from '@/lib/journal';
 import { Upload, X, Loader2, Image as ImageIcon } from 'lucide-react';
 
 interface GuideCategory {
@@ -92,7 +94,10 @@ export default function GuideForm({ initialData, categories }: GuideFormProps) {
         }
     }, []);
 
+    const parsed = readBlocks(content);
+    const valid = parsed?.success && journalContent.safeParse(parsed.data).success;
     const handleSubmit = (formData: FormData) => {
+        if (!valid) return;
         formData.set('payload', JSON.stringify({
             title,
             slug,
@@ -120,7 +125,7 @@ export default function GuideForm({ initialData, categories }: GuideFormProps) {
 
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
                 {/* Left Column — Main content */}
-                <div className="space-y-6">
+                <div className="space-y-6 min-w-0">
                     {/* Title */}
                     <div>
                         <label className="block text-sm font-semibold text-gray-700 mb-2">Title</label>
@@ -166,16 +171,8 @@ export default function GuideForm({ initialData, categories }: GuideFormProps) {
                         )}
                     </div>
 
-                    {/* Content (JSON Editor) */}
                     <div>
-                        <label className="block text-sm font-semibold text-gray-700 mb-2">Content Blocks (JSON)</label>
-                        <textarea
-                            value={content}
-                            onChange={(e) => setContent(e.target.value)}
-                            placeholder='[{"type": "rich-text", "html": "<p>Hello</p>"}]'
-                            rows={15}
-                            className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-gray-900 text-sm font-mono placeholder:text-gray-400 focus:ring-2 focus:ring-gray-900/10 focus:border-gray-300 transition-all resize-none"
-                        />
+                        <JournalEditor value={content} onChange={setContent} />
                         {state?.errors?.content && (
                             <p className="text-red-500 text-xs mt-1">{state.errors.content[0]}</p>
                         )}
@@ -202,6 +199,7 @@ export default function GuideForm({ initialData, categories }: GuideFormProps) {
                     {/* Featured Image */}
                     <div className="bg-white border border-gray-200/80 rounded-2xl p-5">
                         <label className="block text-sm font-semibold text-gray-700 mb-3">Featured Image</label>
+                        <MediaPicker limit={1} onPick={([url])=>setFeaturedImage(url)} />
                         {featuredImage ? (
                             <div className="relative group">
                                 <div
@@ -287,7 +285,7 @@ export default function GuideForm({ initialData, categories }: GuideFormProps) {
                     {/* Submit */}
                     <button
                         type="submit"
-                        disabled={isPending}
+                        disabled={isPending || uploading || !valid}
                         className="w-full flex items-center justify-center gap-2 bg-gray-900 text-white font-semibold text-sm px-5 py-3.5 rounded-xl hover:bg-gray-800 transition-all active:scale-95 disabled:opacity-50"
                     >
                         {isPending ? (

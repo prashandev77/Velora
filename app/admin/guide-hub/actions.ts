@@ -1,5 +1,6 @@
 'use server';
 
+import { journalHTML } from '@/lib/journal-html';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { adminAudit } from '@/lib/admin-audit';
@@ -39,7 +40,7 @@ export async function saveGuide(_prev: ActionState, formData: FormData): Promise
     if (!result.success) {
         const fieldErrors: Record<string, string[]> = {};
         for (const issue of result.error.issues) {
-            const key = issue.path.join('.');
+            const key = issue.path[0] === 'content' ? 'content' : issue.path.join('.');
             if (!fieldErrors[key]) fieldErrors[key] = [];
             fieldErrors[key].push(issue.message);
         }
@@ -52,7 +53,8 @@ export async function saveGuide(_prev: ActionState, formData: FormData): Promise
         title: data.title,
         slug: data.slug,
         short_description: data.shortDescription,
-        content: data.content,
+        content: data.content.map(block => block.type === 'rich-text'
+            ? { ...block, html: journalHTML(block.html) } : block),
         tags: data.tags || [],
         featured_image: data.featuredImage,
         category_id: data.categoryId || null,
