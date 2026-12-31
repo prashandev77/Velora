@@ -18,14 +18,14 @@ export default function JourneysClient({ packages }: { packages: PackageCard[] }
                 {/* Header */}
                 <div className="text-center mb-14 md:mb-18">
                     <motion.span
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         className="text-gold/80 text-xs md:text-sm font-medium uppercase tracking-[0.3em] mb-3 block"
                     >
                         {journeysPageContent.tag}
                     </motion.span>
                     <motion.h1
-                        initial={{ opacity: 0, y: 15 }}
+                        initial={{ y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
                         className="font-heading text-3xl md:text-4xl lg:text-5xl font-normal text-stone-900 mb-3 tracking-tight"
@@ -39,7 +39,7 @@ export default function JourneysClient({ packages }: { packages: PackageCard[] }
                         className="h-[2px] bg-gold mx-auto mb-5"
                     />
                     <motion.p
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.2 }}
                         className="text-stone-500 text-sm md:text-base max-w-xl mx-auto leading-relaxed"
@@ -61,7 +61,7 @@ export default function JourneysClient({ packages }: { packages: PackageCard[] }
                     {visible.map((pkg, i) => (
                         <motion.div
                             key={pkg.id}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: '-40px' }}
                             transition={{ duration: 0.5, delay: i * 0.06 }}

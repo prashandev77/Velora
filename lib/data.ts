@@ -1,14 +1,22 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import { Package, Journey } from './types';
 
-function getPublicSupabase(): SupabaseClient | null {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!url?.trim() || !key?.trim()) {
-        return null;
-    }
-    return createClient(url, key);
+// This client is for public catalogue GETs only. Cache the successful HTTP
+// response, never the empty fallback from a failed Supabase request.
+function getPublicSupabase(): SupabaseClient {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
+    if (!url || !key) throw new Error('Missing public catalogue configuration');
+    return createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: {
+            fetch: (input, init) => fetch(input, {
+                ...init,
+                next: { revalidate: 300, tags: ['packages', 'published-catalogue-v2'] },
+            }),
+        },
+    });
 }
 
 const PACKAGE_COLUMNS = 'id,slug,category,title,location,days,price_from_aud,image_url,tag,subtitle,travel_style,description,accommodation,highlights,why_special,perfect_for,route,route_coords,included,not_included,itinerary,gallery_images,is_active,created_at';
@@ -73,69 +81,29 @@ export function toPackageCard(pkg: Package) {
 
 export type PackageCard = ReturnType<typeof toPackageCard>;
 
-export async function getAllPackages(): Promise<Package[]> {
-    const getCached = unstable_cache(
-        async () => {
-            const supabase = getPublicSupabase();
-            if (!supabase) {
-                console.error('[lib/data] NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY is missing');
-                return [];
-            }
-            const { data } = await supabase
-                .from('packages')
-                .select(PACKAGE_COLUMNS)
-                .eq('is_active', true)
-                .order('created_at', { ascending: true });
-            return (data || []).map(mapDbToPackage);
-        },
-        ['packages-all'],
-        { revalidate: 300, tags: ['packages'] }
-    );
-    return getCached();
-}
+// All catalogue routes use the same published records. A temporary network
+// failure must not produce a false "package not found" for a valid journey.
+export const getAllPackages = cache(async (): Promise<Package[]> => {
+    const supabase = getPublicSupabase();
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const { data, error } = await supabase
+            .from('packages')
+            .select(PACKAGE_COLUMNS)
+            .eq('is_active', true)
+            .order('created_at', { ascending: true })
+            .abortSignal(AbortSignal.timeout(6000));
+        if (!error && data) return data.map(mapDbToPackage);
+        console.error('[catalogue] Read failed', error?.code || 'network', attempt + 1);
+    }
+    throw new Error('Unable to load published journeys');
+});
 
 export async function getPackagesByCategory(category: string): Promise<Package[]> {
-    const getCached = unstable_cache(
-        async () => {
-            const supabase = getPublicSupabase();
-            if (!supabase) {
-                console.error('[lib/data] Supabase env missing');
-                return [];
-            }
-            const { data } = await supabase
-                .from('packages')
-                .select(PACKAGE_COLUMNS)
-                .eq('category', category)
-                .eq('is_active', true)
-                .order('created_at', { ascending: true });
-            return (data || []).map(mapDbToPackage);
-        },
-        ['packages-category', category],
-        { revalidate: 300, tags: ['packages', `packages-category-${category}`] }
-    );
-    return getCached();
+    return (await getAllPackages()).filter((pkg) => pkg.category === category);
 }
 
 export async function getPackageById(id: string): Promise<Package | undefined> {
-    const getCached = unstable_cache(
-        async () => {
-            const supabase = getPublicSupabase();
-            if (!supabase) {
-                console.error('[lib/data] Supabase env missing');
-                return undefined;
-            }
-            const { data } = await supabase
-                .from('packages')
-                .select(PACKAGE_COLUMNS)
-                .eq('is_active', true)
-                .eq('id', id)
-                .single();
-            return data ? mapDbToPackage(data) : undefined;
-        },
-        ['active-package-by-id', id],
-        { revalidate: 300, tags: ['packages', `package-${id}`] }
-    );
-    return getCached();
+    return (await getAllPackages()).find((pkg) => pkg.id === id);
 }
 
 export const journeys: Journey[] = [

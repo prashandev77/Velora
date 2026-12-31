@@ -1,5 +1,6 @@
 'use server';
 
+import { isValidEmail, isPhoneValidOrEmpty } from '@/lib/contact-validation';
 import { after } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { sendBookingEmails } from '@/lib/email';
@@ -51,6 +52,10 @@ export async function submitInquiry(formData: FormData) {
     const numTravelers = (formData.get('num_travelers') as string) || null;
     const message = (formData.get('message') as string) || null;
 
+    if (typeof name !== 'string' || !name.trim() || typeof email !== 'string' || !isValidEmail(email) ||
+        (phone && (typeof phone !== 'string' || !isPhoneValidOrEmpty(phone)))) {
+        return { success: false, error: GENERIC_ERROR };
+    }
     const bookingRef = generateBookingRef('AT');
 
     const parsedGuests = numTravelers ? parseInt(numTravelers, 10) : NaN;
@@ -71,7 +76,7 @@ export async function submitInquiry(formData: FormData) {
             guest_names: name ? [name] : [''],
             message,
             status: 'pending',
-        });
+        }).abortSignal(AbortSignal.timeout(12000));
 
         if (error) {
             console.error('Booking insert error:', error.message);

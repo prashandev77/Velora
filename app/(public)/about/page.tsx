@@ -29,7 +29,7 @@ export default function AboutPage() {
 
                 {/* Hero Image */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
@@ -57,7 +57,7 @@ export default function AboutPage() {
                     {sections.map((s, i) => (
                         <motion.div
                             key={s.title}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: i * 0.05 }}
@@ -75,7 +75,7 @@ export default function AboutPage() {
 
                 {/* Founder's message */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
@@ -94,7 +94,7 @@ export default function AboutPage() {
                 <motion.div
                     id="responsible-travel"
                     className="scroll-mt-28"
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
@@ -110,7 +110,7 @@ export default function AboutPage() {
                     </p>
 
                     <Button variant="gold" size="sm" asChild className="rounded-full px-6 shadow-lg">
-                        <Link href="/contact">{aboutPageContent.ctaText}</Link>
+                        <Link href="/#start-planning">{aboutPageContent.ctaText}</Link>
                     </Button>
                 </motion.div>
                 

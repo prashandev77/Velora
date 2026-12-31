@@ -119,7 +119,7 @@ export default function MaldivesPage() {
                     <p className="text-white/60 text-lg mb-8">
                         Tell us your dream and we&apos;ll match you with the perfect island resort.
                     </p>
-                    <Link href="/plan-your-trip">
+                    <Link href="/#start-planning">
                         <Button variant="gold" size="lg" className="h-auto min-h-14 px-8 py-6 text-base shadow-lg">
                             Start Planning
                             <ChevronRight className="w-5 h-5 ml-2" />

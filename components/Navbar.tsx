@@ -98,7 +98,7 @@ export default function Navbar() {
 
                     {/* Desktop CTA — modern pill: gradient, depth, chevron nudge */}
                     <div className="hidden md:flex items-center shrink-0 pl-2 pr-4 md:pr-5">
-                        <Link href="/plan-your-trip" className="group/nav-cta inline-flex">
+                        <Link href="/#start-planning" className="group/nav-cta inline-flex">
                             <Button
                                 variant="gold"
                                 size="sm"
@@ -200,7 +200,7 @@ export default function Navbar() {
                             className="px-6 pb-10 pt-4 border-t border-stone-100"
                         >
                             <p className="text-stone-400 text-xs tracking-widest uppercase mb-4">{navbarContent.mobileCtaLabel}</p>
-                            <Link href="/plan-your-trip" onClick={closeMenu} className="group/nav-cta-mobile block">
+                            <Link href="/#start-planning" onClick={closeMenu} className="group/nav-cta-mobile block">
                                 <Button
                                     variant="gold"
                                     size="lg"

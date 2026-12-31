@@ -15,6 +15,10 @@ function randomNonceBase64(): string {
 export async function middleware(request: NextRequest) {
     const nonce = randomNonceBase64();
     const requestHeaders = new Headers(request.headers);
+    // Next.js reads CSP from the incoming request to nonce its inline bootstrap
+    // and streaming scripts. Browsers must receive the same policy.
+    const policy = buildContentSecurityPolicy(nonce);
+    requestHeaders.set('Content-Security-Policy', policy);
     requestHeaders.set('x-nonce', nonce);
     requestHeaders.set('x-pathname', request.nextUrl.pathname);
 
@@ -27,7 +31,7 @@ export async function middleware(request: NextRequest) {
         ? await updateSession(modifiedRequest)
         : NextResponse.next({ request: modifiedRequest });
 
-    response.headers.set('Content-Security-Policy', buildContentSecurityPolicy(nonce));
+    response.headers.set('Content-Security-Policy', policy);
     return response;
 }
 

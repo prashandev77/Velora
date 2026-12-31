@@ -3,7 +3,7 @@ import { Plus, Heart } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { PackageCard } from '@/lib/data';
 
-export type Listings = Promise<PackageCard[]>;
+export type Listings = PackageCard[];
 export type Panel =
   | { kind: 'menu' | 'saved' | 'styles' }
   | { kind: 'style'; index: number }

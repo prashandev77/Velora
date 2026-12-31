@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { navbarContent, travelStyleContent, destinationsContent } from '@/lib/content';
 import StartPlanning from '../StartPlanning';
 import { Opening, TravelStyles } from './Opening';
@@ -97,9 +97,7 @@ function Overlay({
           close={close}
           title={style !== undefined ? travelStyleContent.tiles[style].heading : 'Saved journeys'}
         >
-          <Suspense fallback={<p>Loading journeys…</p>}>
-            <JourneyList style={style} show={show} listings={listings} saved={saved} />
-          </Suspense>
+          <JourneyList style={style} show={show} listings={listings} saved={saved} />
         </Drawer>
       );
     }
@@ -139,15 +137,7 @@ export default function Home({ listings }: { listings: Listings }) {
         <Opening show={show} />
         <TravelStyles show={show} />
         <Story show={show} />
-        <Suspense
-          fallback={
-            <section id="packages" className="block" aria-busy="true">
-              Loading journeys…
-            </section>
-          }
-        >
-          <Catalog listings={listings} show={show} saved={saved} />
-        </Suspense>
+        <Catalog listings={listings} show={show} saved={saved} />
         <Atlas show={show} start={start} />
         <Purpose />
         <StartPlanning destinationInterest={destination} setDestinationInterest={setDestination} />

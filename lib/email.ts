@@ -201,7 +201,7 @@ export async function sendBookingEmails(data: BookingEmailData): Promise<void> {
 
     try {
         const htmlData = emailHtmlData(data);
-        const promises: Promise<unknown>[] = [];
+        const promises: ReturnType<typeof resend.emails.send>[] = [];
 
         // 1. Customer confirmation — only if we have their email
         if (data.customerEmail && data.customerEmail.trim()) {
@@ -227,8 +227,11 @@ export async function sendBookingEmails(data: BookingEmailData): Promise<void> {
 
         const results = await Promise.allSettled(promises);
         results.forEach((r, i) => {
-            if (r.status === 'rejected') {
-                console.error(`Email ${i + 1} failed:`, r.reason);
+            // Resend also returns provider failures as resolved responses.
+            const recipient = i === results.length - 1 ? 'business' : 'customer';
+            if (r.status === 'rejected' || r.value.error) {
+                console.error('[email] Booking notification failed', recipient,
+                    r.status === 'rejected' ? 'network' : r.value.error?.name);
             }
         });
     } catch (error) {

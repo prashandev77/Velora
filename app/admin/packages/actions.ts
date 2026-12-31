@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { adminAudit } from '@/lib/admin-audit';
 import { journeySchema } from '@/lib/validations/journey-schema';
@@ -92,6 +92,7 @@ export async function savePackage(_prev: ActionState, formData: FormData): Promi
         adminAudit('package_create', { slug: payload.slug }, user.email);
     }
 
+    updateTag('packages');
     revalidatePath('/', 'layout');
     redirect(id ? '/admin/packages?saved=updated' : '/admin/packages?saved=created');
 }
@@ -143,5 +144,6 @@ export async function deletePackage(formData: FormData) {
         await supabase.storage.from('journey-images').remove(pathsToDelete).catch(() => {});
     }
 
+    updateTag('packages');
     revalidatePath('/', 'layout');
 }

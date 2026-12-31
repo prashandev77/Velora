@@ -34,7 +34,7 @@ const JourneyMap = dynamic(() => import('@/components/JourneyMap'), {
 });
 
 const fadeUp = {
-    initial: { opacity: 0, y: 20 },
+    initial: { y: 12 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin: '-40px' },
     transition: { duration: 0.6, ease: [0, 0, 0.58, 1] as const },
@@ -116,7 +116,7 @@ export default function PackageDetail({
                 <div className="relative z-10 h-full flex flex-col justify-end pb-14 md:pb-20 px-6 max-w-6xl mx-auto">
                     {/* Breadcrumb */}
                     <motion.div
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3 }}
                         className="flex items-center gap-2 text-white/50 text-xs mb-4"
@@ -131,7 +131,7 @@ export default function PackageDetail({
                     {/* Travel Style Pills */}
                     {pkg.travelStyle && (
                         <motion.div
-                            initial={{ opacity: 0, y: 10 }}
+                            initial={{ y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.4 }}
                             className="flex items-center gap-2 mb-4"
@@ -144,7 +144,7 @@ export default function PackageDetail({
 
                     {/* Title & Subtitle */}
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 }}
                         className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-3 leading-tight tracking-tight"
@@ -154,7 +154,7 @@ export default function PackageDetail({
 
                     {pkg.subtitle && (
                         <motion.p
-                            initial={{ opacity: 0, y: 10 }}
+                            initial={{ y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.6 }}
                             className="text-white/70 text-base md:text-lg font-light max-w-xl"
@@ -165,7 +165,7 @@ export default function PackageDetail({
 
                     {/* Meta */}
                     <motion.div
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.7 }}
                         className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-6 text-white/60 text-sm"
@@ -186,7 +186,7 @@ export default function PackageDetail({
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, y: 12 }}
+                        initial={{ y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.85 }}
                         className="mt-8"
@@ -214,7 +214,7 @@ export default function PackageDetail({
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={currentImageIndex}
-                                    initial={{ opacity: 0, scale: 1.05 }}
+                                    initial={{ scale: 1.05 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     exit={{ opacity: 0 }}
                                     transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
@@ -305,7 +305,7 @@ export default function PackageDetail({
                             {pkg.whySpecial.map((item, i) => (
                                 <motion.div
                                     key={i}
-                                    initial={{ opacity: 0, x: -10 }}
+                                    initial={{ x: -10 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.4, delay: i * 0.06 }}
@@ -333,7 +333,7 @@ export default function PackageDetail({
                                 {pkg.perfectFor.map((item, i) => (
                                     <motion.span
                                         key={i}
-                                        initial={{ opacity: 0, scale: 0.9 }}
+                                        initial={{ scale: 0.9 }}
                                         whileInView={{ opacity: 1, scale: 1 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.3, delay: i * 0.08 }}
@@ -412,7 +412,7 @@ export default function PackageDetail({
                             {pkg.itinerary.map((day, i) => (
                                 <motion.div
                                     key={day.day}
-                                    initial={{ opacity: 0, x: -10 }}
+                                    initial={{ x: -10 }}
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: Math.min(i * 0.03, 0.25) }}
@@ -708,7 +708,7 @@ export default function PackageDetail({
                         Every Avelora journey is privately designed and tailored to your travel style and preferred travel dates.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link href="/plan-your-trip">
+                        <Link href="/#start-planning">
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}

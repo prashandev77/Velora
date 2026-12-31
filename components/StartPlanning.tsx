@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Title } from './home/ui';
 import { ArrowRight, Compass } from 'lucide-react';
 import { startPlanningContent } from '@/lib/content';
-import { submitInquiry } from '@/app/(public)/plan-your-trip/actions';
+import { sendEnquiry } from '@/lib/enquiry-request';
 import TurnstileWidget from '@/components/TurnstileWidget';
 
 import {
@@ -135,15 +135,18 @@ export default function StartPlanning({
     fd.set('message', combinedMessage);
 
     try {
-      const result = await submitInquiry(fd);
-      if (result && typeof result === 'object' && 'success' in result && result.success === false) {
-        setSubmitError(result.error || 'Something went wrong. Please try again.');
-        setIsSubmitting(false);
+      const result = await sendEnquiry(fd);
+      if (!result?.success) {
+        setSubmitError(result?.error || 'Something went wrong. Please try again.');
         return;
       }
       setIsSubmitted(true);
+      requestAnimationFrame(() => {
+        document.getElementById('enquiry-confirmation')?.focus({ preventScroll: true });
+        document.getElementById('enquiry-confirmation')?.scrollIntoView({ block: 'center' });
+      });
     } catch {
-      setSubmitError('Something went wrong. Please try again.');
+      setSubmitError('We could not confirm your enquiry. Please check your connection and try again.');
     } finally {
       setTurnstileToken(null);
       setAttempt((value) => value + 1);
@@ -176,7 +179,7 @@ export default function StartPlanning({
         </div>
       </div>
       {isSubmitted ? (
-        <div role="status" className="form-success">
+        <div id="enquiry-confirmation" tabIndex={-1} role="status" className="form-success">
           <h3>{p.successTitle}</h3>
           <p>{p.successMessage}</p>
           <Link href="/journeys" className="pill">
