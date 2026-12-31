@@ -18,7 +18,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import Link from 'next/link';
 import TurnstileWidget from '@/components/TurnstileWidget';
-import { submitInquiry } from './actions';
+import { sendEnquiry } from '@/lib/enquiry-request';
 import {
     getEmailErrorMessage,
     getPhoneErrorMessage,
@@ -138,6 +138,7 @@ export default function PlanYourTripPage() {
     };
 
     const handleSubmit = async () => {
+        if (isSubmitting) return;
         if (
             !formData.fullName.trim() ||
             !isValidEmail(formData.email) ||
@@ -164,7 +165,7 @@ export default function PlanYourTripPage() {
         fd.set('website', honeypotRef.current?.value ?? '');
 
         try {
-            const result = await submitInquiry(fd);
+            const result = await sendEnquiry(fd);
             if (result.success) {
                 setIsSubmitted(true);
                 return;
@@ -285,7 +286,7 @@ export default function PlanYourTripPage() {
             {/* Multi-Step Form */}
             <section className="py-10 bg-[#faf7f2] min-h-[420px]">
                 <div className="max-w-xl mx-auto px-6">
-                    <AnimatePresence mode="wait" custom={direction}>
+                    <AnimatePresence initial={false} mode="wait" custom={direction}>
                         {/* ── Step 1: Personal Details ── */}
                         {step === 0 && (
                             <motion.div

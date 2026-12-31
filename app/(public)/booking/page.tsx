@@ -20,7 +20,7 @@ import {
 import { bookingPageContent } from '@/lib/content';
 
 const fadeUp = {
-    initial: { opacity: 0, y: 24 },
+    initial: { y: 12 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, margin: '-40px' },
     transition: { duration: 0.6, ease: [0, 0, 0.58, 1] as [number, number, number, number] },
@@ -69,7 +69,7 @@ export default function BookingPage() {
             <section className="bg-[#F7F5F2] py-10 border-b border-stone-100">
                 <div className="max-w-5xl mx-auto px-6 md:px-12">
                     <motion.div
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
@@ -78,7 +78,7 @@ export default function BookingPage() {
                         {confidencePoints.map((point, i) => (
                             <motion.span
                                 key={i}
-                                initial={{ opacity: 0, scale: 0.92 }}
+                                initial={{ scale: 0.92 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.4, delay: i * 0.08 }}
@@ -113,7 +113,7 @@ export default function BookingPage() {
                         {sections.map((s, i) => (
                             <motion.div
                                 key={i}
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.55, delay: i * 0.06 }}
@@ -165,7 +165,7 @@ export default function BookingPage() {
 
                         {/* Secure Guarantee Card */}
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.6, delay: 0.1 }}

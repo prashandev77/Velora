@@ -100,7 +100,7 @@ export function Header({
         )}
         <Link
           className="pill outline"
-          href={inside ? '/plan-your-trip' : '#start-planning'}
+          href="/#start-planning"
         >
           {navbarContent.ctaLabel}
           <ArrowUpRight className="ico" />
@@ -119,7 +119,7 @@ export function MenuLinks() {
       <div className="menu">
         <Nav />
       </div>
-      <Link href="/plan-your-trip" className="pill">
+      <Link href="/#start-planning" className="pill">
         {navbarContent.mobileCtaLabel}
       </Link>{' '}
       <Link className="line" href="/contact">

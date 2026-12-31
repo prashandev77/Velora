@@ -5,11 +5,12 @@ import { getAllPackages, toPackageCard } from '@/lib/data';
 import '@/components/home/atelier.css';
 
 export default async function HomePage() {
-  const listings = getAllPackages().then((packages) =>
-    packages.map(toPackageCard),
-  );
+  const [settings, listings] = await Promise.all([
+    publicSettings(),
+    getAllPackages().then((packages) => packages.map(toPackageCard)).catch(() => []),
+  ]);
   return (
-    <SiteProvider settings={await publicSettings()}>
+    <SiteProvider settings={settings}>
       <Home listings={listings} />
     </SiteProvider>
   );

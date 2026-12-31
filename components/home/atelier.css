@@ -2208,7 +2208,7 @@ body:has(.avelora dialog[open]) {
 }
 .avelora section {
   content-visibility: visible;
-  scroll-margin-top: 75px;
+  scroll-margin-top: 108px;
 }
 .avelora .logo > div {
   height: 100%;

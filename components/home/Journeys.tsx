@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { signatureJourneysContent, travelStyleContent } from '@/lib/content';
@@ -9,7 +9,7 @@ import { loadItinerary } from './itinerary';
 const href = (t: PackageCard) => '/journeys/' + t.category + '/' + t.slug;
 type Props = { listings: Listings; show: Show; saved: Saves };
 export function Catalog({ listings, show, saved }: Props) {
-  const trips = use(listings);
+  const trips = listings;
   return (
     <section id="packages" className="block">
       <Title
@@ -71,7 +71,7 @@ const styleSlugs = [
   ['avelora-romance', 'avelora-signature', 'the-girls-escape'],
 ];
 export function JourneyList({ listings, show, saved, style }: Props & { style?: number }) {
-  const trips = use(listings);
+  const trips = listings;
   const slugs = style === undefined ? null : styleSlugs[style];
   const items = slugs
     ? slugs.flatMap((slug) => trips.filter((t) => t.slug === slug))

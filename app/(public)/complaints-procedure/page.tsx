@@ -5,7 +5,7 @@ import { Mail, Phone, Info, MessageSquare, ShieldAlert, FileText, Search } from 
 import { complaintsContent } from '@/lib/content';
 
 const fadeUp = {
-    initial: { opacity: 0, y: 24 },
+    initial: { y: 12 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
 };
@@ -46,7 +46,7 @@ export default function ComplaintsProcedurePage() {
                         {complaintsSections.map((section, idx) => (
                             <motion.div
                                 key={section.title}
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: idx * 0.1 }}
@@ -77,7 +77,7 @@ export default function ComplaintsProcedurePage() {
                     
                     {/* Contact Details */}
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5, delay: 0.6 }}
