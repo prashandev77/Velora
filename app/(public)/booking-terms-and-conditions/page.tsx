@@ -86,7 +86,7 @@ export default function BookingTermsPage() {
                     >
                         <p className="text-stone-500 mb-6 font-medium">{bookingTermsContent.footerNote}</p>
                         <Link
-                            href="/contact"
+                            href="/plan-your-trip"
                             className="inline-flex items-center gap-2 bg-stone-900 hover:bg-gold text-white font-semibold text-sm px-8 py-4 rounded-full transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5"
                         >
                             {bookingTermsContent.footerCta}

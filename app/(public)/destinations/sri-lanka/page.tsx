@@ -119,7 +119,7 @@ export default function SriLankaPage() {
                     <p className="text-white/60 text-lg mb-8">
                         Share your travel vision with our designer and receive a bespoke Sri Lankan itinerary.
                     </p>
-                    <Link href="/#start-planning">
+                    <Link href="/plan-your-trip">
                         <Button variant="gold" size="lg" className="h-auto min-h-14 px-8 py-6 text-base shadow-lg">
                             Start Planning
                             <ChevronRight className="w-5 h-5 ml-2" />

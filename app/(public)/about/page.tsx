@@ -110,7 +110,7 @@ export default function AboutPage() {
                     </p>
 
                     <Button variant="gold" size="sm" asChild className="rounded-full px-6 shadow-lg">
-                        <Link href="/#start-planning">{aboutPageContent.ctaText}</Link>
+                        <Link href="/plan-your-trip">{aboutPageContent.ctaText}</Link>
                     </Button>
                 </motion.div>
                 

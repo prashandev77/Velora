@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { navbarContent, travelStyleContent, destinationsContent } from '@/lib/content';
-import StartPlanning from '../StartPlanning';
+import { useRouter } from 'next/navigation';
 import { Opening, TravelStyles } from './Opening';
 import { Atlas, Guide } from './Map';
 import { provinces } from './regions';
@@ -104,14 +104,17 @@ function Overlay({
   }
 }
 export default function Home({ listings }: { listings: Listings }) {
-  const [destination, setDestination] = useState(''),
-    [panel, show] = useState<Panel | null>(null);
+  const router = useRouter();
+  const [panel, show] = useState<Panel | null>(null);
   const saved = useSaved();
   function start(value: string) {
-    setDestination(value);
     show(null);
-    requestAnimationFrame(() => document.getElementById('start-planning')?.scrollIntoView());
+    router.push(`${navbarContent.ctaHref}?journeyName=${encodeURIComponent(value)}`);
   }
+  useEffect(() => {
+    // Keep previously shared links to the former homepage form working.
+    if (window.location.hash === '#start-planning') router.replace(navbarContent.ctaHref);
+  }, [router]);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -140,7 +143,6 @@ export default function Home({ listings }: { listings: Listings }) {
         <Catalog listings={listings} show={show} saved={saved} />
         <Atlas show={show} start={start} />
         <Purpose />
-        <StartPlanning destinationInterest={destination} setDestinationInterest={setDestination} />
         <PlanningSteps />
       </main>
       <Foot />

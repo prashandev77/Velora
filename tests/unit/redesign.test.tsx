@@ -1,35 +1,24 @@
-import { describe, expect, it, vi, afterEach } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import StartPlanning from '@/components/StartPlanning';
-import { submitInquiry } from '@/app/(public)/plan-your-trip/actions';
+import { navbarContent, heroContent } from '@/lib/content';
+import { footerLinks } from '@/components/Footer';
 import AdminSidebar from '@/app/admin/components/AdminSidebar';
 import { PlanningSteps } from '@/components/home/Sections';
 
-vi.mock('@/app/(public)/plan-your-trip/actions', () => ({ submitInquiry: vi.fn() }));
 vi.mock('next/navigation', () => ({ usePathname: () => '/admin/guide-hub/categories' }));
 vi.mock('@/app/admin/actions', () => ({ signOut: vi.fn() }));
-afterEach(() => vi.unstubAllEnvs());
 
 describe('Avelora redesign', () => {
-  it('includes the selected destination and interests in an enquiry and allows retry', async () => {
-    vi.stubEnv('NEXT_PUBLIC_TURNSTILE_SITE_KEY', '');
-    const submit = vi.mocked(submitInquiry);
-    submit
-      .mockResolvedValueOnce({ success: false, error: 'Please retry' })
-      .mockResolvedValueOnce({ success: true });
-    render(<StartPlanning destinationInterest="Sigiriya" setDestinationInterest={() => {}} />);
-    const send = screen.getByRole('button', { name: /Start Planning/i });
-    expect(send).toBeDisabled();
-    fireEvent.change(screen.getByLabelText(/Full Name/), { target: { value: 'Test Visitor' } });
-    fireEvent.change(screen.getByLabelText(/Email/), { target: { value: 'visitor@example.com' } });
-    fireEvent.click(screen.getByLabelText('Wildlife & Safari'));
-    fireEvent.click(send);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Please retry');
-    const fd = submit.mock.calls[0][0];
-    expect(fd.get('message')).toContain('Destination interest: Sigiriya');
-    expect(fd.get('experiences')).toBe('Wildlife & Safari');
-    fireEvent.click(send);
-    expect(await screen.findByRole('status')).toHaveTextContent('Thank You!');
+  it('uses one planner while keeping payment information accessible', () => {
+    expect(navbarContent.links.find(link => link.label === 'Plan')?.href).toBe('/plan-your-trip');
+    expect(navbarContent.ctaHref).toBe('/plan-your-trip');
+    expect(footerLinks.support.find(link => link.label === 'Start Planning')?.href).toBe('/plan-your-trip');
+    expect(footerLinks.support.find(link => link.label === 'Booking & Payment')?.href).toBe('/booking');
+    for (const slide of heroContent.slides) {
+      for (const button of slide.buttons) {
+        if (button.label === 'Start Planning') expect(button.href).toBe('/plan-your-trip');
+      }
+    }
   });
   it('exposes categories and campaigns on compact admin navigation', () => {
     render(<AdminSidebar userEmail="staff@example.com" />);

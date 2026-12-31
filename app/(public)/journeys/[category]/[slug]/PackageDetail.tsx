@@ -708,7 +708,7 @@ export default function PackageDetail({
                         Every Avelora journey is privately designed and tailored to your travel style and preferred travel dates.
                     </p>
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link href="/#start-planning">
+                        <Link href={`/plan-your-trip?journeyName=${encodeURIComponent(pkg.title)}&journeyCategory=${encodeURIComponent(pkg.category)}`}>
                             <motion.button
                                 whileHover={{ scale: 1.02 }}
                                 whileTap={{ scale: 0.98 }}

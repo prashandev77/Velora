@@ -109,7 +109,7 @@ export function Opening({ show }: { show: Show }) {
             {slide.buttons.map((b) => (
               <a
                 className={b.primary ? 'pill' : 'line'}
-                href={b.href === '/plan-your-trip' ? '#start-planning' : '#packages'}
+                href={b.href === '/journeys' ? '#packages' : b.href}
                 key={b.label}
               >
                 {b.label}

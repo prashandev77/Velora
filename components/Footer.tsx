@@ -18,7 +18,7 @@ export const footerLinks = {
         { label: 'Responsible Travel', href: '/about#responsible-travel' },
     ],
     support: [
-        { label: 'Start Planning', href: '/#start-planning' },
+        { label: 'Start Planning', href: '/plan-your-trip' },
         { label: 'Contact', href: '/contact' },
         { label: 'FAQ', href: '/#faq' },
         { label: 'Booking & Payment', href: '/booking' },

@@ -69,7 +69,7 @@ export const navbarContent = {
         { href: '/journeys', label: 'Journeys' },
         { href: '/destinations', label: 'Destinations' },
         { href: '/about', label: 'About' },
-        { href: '/booking', label: 'Plan' },
+        { href: '/plan-your-trip', label: 'Plan' },
         { href: '/contact', label: 'Contact' },
     ],
     ctaLabel: 'Start Planning',
@@ -102,7 +102,7 @@ export const footerContent = {
             { label: 'FAQ', href: '/#faq' },
         ],
         support: [
-            { label: 'Plan Your Journey', href: '/contact' },
+            { label: 'Plan Your Journey', href: '/plan-your-trip' },
             { label: 'How It Works', href: '/#how-it-works' },
             { label: 'Privacy Policy', href: '/privacy' },
             { label: 'Terms of Service', href: '/terms' },
