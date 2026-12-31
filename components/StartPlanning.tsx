@@ -89,6 +89,13 @@ export default function StartPlanning({
   const isFormValid =
     fullName.trim() !== '' && email.trim() !== '' && isValidEmail(email) && isPhoneValidOrEmpty(phone);
 
+  useEffect(() => {
+    if (!isSubmitted) return;
+    const confirmation = document.getElementById('enquiry-confirmation');
+    confirmation?.focus({ preventScroll: true });
+    confirmation?.scrollIntoView?.({ block: 'center' });
+  }, [isSubmitted]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError('');
@@ -141,10 +148,6 @@ export default function StartPlanning({
         return;
       }
       setIsSubmitted(true);
-      requestAnimationFrame(() => {
-        document.getElementById('enquiry-confirmation')?.focus({ preventScroll: true });
-        document.getElementById('enquiry-confirmation')?.scrollIntoView({ block: 'center' });
-      });
     } catch {
       setSubmitError('We could not confirm your enquiry. Please check your connection and try again.');
     } finally {
