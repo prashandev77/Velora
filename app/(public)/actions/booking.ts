@@ -1,5 +1,6 @@
 'use server';
 
+import { after } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { getPackageById } from '@/lib/data';
 import { sendBookingEmails } from '@/lib/email';
@@ -19,6 +20,7 @@ function getAdminClient() {
 
 export async function createBooking(formData: {
     packageId: string;
+    email: string;
     travelDate: string;
     guestCount: number;
     guestNames: string[];
@@ -46,7 +48,8 @@ export async function createBooking(formData: {
     }
 
     const pkg = await getPackageById(data.packageId);
-    const packageTitle = pkg?.title ?? 'Unknown Package';
+    if (!pkg) return { success: false, error: GENERIC_ERROR };
+    const packageTitle = pkg.title;
 
     const bookingRef = generateBookingRef('VJ');
 
@@ -58,30 +61,31 @@ export async function createBooking(formData: {
 
     const { error } = await supabase.from('bookings').insert({
         booking_ref: bookingRef,
+        name: data.guestNames[0],
+        email: data.email,
         package_id: data.packageId,
         package_title: packageTitle,
         travel_date: data.travelDate,
         guest_count: data.guestCount,
-        guest_names: data.guestNames.filter((n) => n.trim()),
+        guest_names: data.guestNames,
         special_requests: data.specialRequests || null,
         status: 'pending',
-    });
+    }).abortSignal(AbortSignal.timeout(12000));
 
     if (error) {
         console.error('Booking insert error:', error);
         return { success: false, error: GENERIC_ERROR };
     }
 
-    const leadGuestName = data.guestNames.find((n) => n.trim()) || 'Guest';
-    void sendBookingEmails({
-        customerEmail: '',
-        customerName: leadGuestName,
+    after(() => sendBookingEmails({
+        customerEmail: data.email,
+        customerName: data.guestNames[0],
         bookingRef,
         packageTitle,
         travelDate: data.travelDate,
         guestCount: data.guestCount,
         specialRequests: data.specialRequests || undefined,
-    }).catch((err) => console.error('Background booking email error:', err));
+    }));
 
     return {
         success: true,
