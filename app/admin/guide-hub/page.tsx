@@ -1,3 +1,4 @@
+import MediaPicker from '../components/MediaPicker';
 import { Suspense } from 'react';
 import { createClient } from '@/utils/supabase/server';
 import Link from 'next/link';
@@ -35,6 +36,7 @@ export default async function GuidesAdminPage() {
                 </Link>
             </div>
 
+            <MediaPicker label="Manage photo library" />
             {/* Empty state */}
             {(!guides || guides.length === 0) ? (
                 <div className="bg-white border border-gray-200/80 rounded-2xl p-16 text-center">

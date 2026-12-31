@@ -108,41 +108,10 @@ export async function deletePackage(formData: FormData) {
     }
     const { supabase, user } = auth;
 
-    // Get the package first to find associated images
-    const { data: pkg } = await supabase
-        .from('packages')
-        .select('image_url, gallery_images')
-        .eq('id', id)
-        .single();
-
-    // Collect all storage paths to clean up
-    const pathsToDelete: string[] = [];
-    if (pkg) {
-        const allUrls = [pkg.image_url, ...(pkg.gallery_images || [])];
-        const marker = '/journey-images/';
-        for (const url of allUrls) {
-            if (!url || !url.includes('journey-images')) continue;
-            try {
-                const u = new URL(url);
-                const idx = u.pathname.indexOf(marker);
-                if (idx !== -1) {
-                    pathsToDelete.push(u.pathname.slice(idx + marker.length));
-                }
-            } catch {
-                /* invalid URL */
-            }
-        }
-    }
-
-    // Delete the package
+    // Shared photographs are removed explicitly from the media library.
     await supabase.from('packages').delete().eq('id', id);
 
     adminAudit('package_delete', { packageId: id }, user.email);
-
-    // Clean up storage (fire and forget)
-    if (pathsToDelete.length > 0) {
-        await supabase.storage.from('journey-images').remove(pathsToDelete).catch(() => {});
-    }
 
     updateTag('packages');
     revalidatePath('/', 'layout');

@@ -1,8 +1,14 @@
+import { articleLink, journalBlock, youtubeEmbed } from '@/lib/journal';
+import { journalHTML } from '@/lib/journal-html';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { GuideBlock } from '@/lib/types';
+
+function externalPhoto(url:string) {
+    return !url.startsWith('/') && !url.startsWith('https://gpcdketdorvafupgbejw.supabase.co/storage/v1/object/public/');
+}
 
 interface GuideBlocksProps {
     blocks: GuideBlock[];
@@ -15,12 +21,25 @@ export default function GuideBlocks({ blocks }: GuideBlocksProps) {
 
     return (
         <div className="flex flex-col gap-12 md:gap-16 pb-16">
-            {blocks.map((block, index) => {
+            {blocks.map((raw, index) => {
+                const parsed = journalBlock.safeParse(raw);
+                if (!parsed.success) return null;
+                const block = parsed.data;
                 switch (block.type) {
                     case 'hero':
                         return <HeroBlock key={`block-${index}`} block={block} />;
                     case 'rich-text':
                         return <RichTextBlock key={`block-${index}`} block={block} />;
+                    case 'video': {
+                        const src = youtubeEmbed(block.url);
+                        return src && <figure key={index} className="max-w-5xl mx-auto px-6 w-full">
+                            <iframe className="w-full aspect-video rounded-2xl" src={src}
+                                title={block.caption || 'YouTube video'} loading="lazy"
+                                allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen
+                                referrerPolicy="strict-origin-when-cross-origin" />
+                            {block.caption && <figcaption className="mt-3 text-sm text-stone-500 italic text-center">{block.caption}</figcaption>}
+                        </figure>;
+                    }
                     case 'gallery':
                         return <GalleryBlock key={`block-${index}`} block={block} />;
                     case 'related-links':
@@ -39,6 +58,7 @@ function HeroBlock({ block }: { block: Extract<GuideBlock, { type: 'hero' }> }) 
         <div className="relative w-full h-[60vh] min-h-[400px] max-h-[700px] rounded-3xl overflow-hidden group">
             <Image
                 src={block.image}
+                unoptimized={externalPhoto(block.image)}
                 alt={block.title}
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -74,7 +94,7 @@ function RichTextBlock({ block }: { block: Extract<GuideBlock, { type: 'rich-tex
                     prose-p:text-stone-600 prose-p:leading-relaxed
                     prose-a:text-gold prose-a:no-underline hover:prose-a:text-gold-dark
                     prose-img:rounded-2xl"
-                dangerouslySetInnerHTML={{ __html: block.html }}
+                dangerouslySetInnerHTML={{ __html: journalHTML(block.html) }}
             />
         </div>
     );
@@ -93,13 +113,14 @@ function GalleryBlock({ block }: { block: Extract<GuideBlock, { type: 'gallery' 
             <div className={`grid gap-6 ${gridClass}`}>
                 {block.images.map((img, i) => (
                     <div key={i} className="flex flex-col gap-3">
-                        <div className="relative aspect-[4/3] rounded-2xl overflow-hidden w-full group">
+                        <div className={`relative rounded-2xl overflow-hidden w-full group ${block.layout==='1-up'?'':'aspect-[4/3]'}`}>
                             <Image
                                 src={img.url}
-                                alt={img.caption || `Gallery image ${i + 1}`}
-                                fill
-                                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                sizes="(max-width: 768px) 100vw, 50vw"
+                                unoptimized={externalPhoto(img.url)}
+                                alt={img.alt || img.caption || `Gallery image ${i + 1}`}
+                                {...(block.layout==='1-up'?{width:1600,height:1000,className:'w-full h-auto'}:
+                                    {fill:true,className:'object-cover transition-transform duration-700 group-hover:scale-105'})}
+                                sizes={block.layout==='1-up'?'(max-width: 1024px) 100vw, 1024px':'(max-width: 768px) 100vw, 50vw'}
                             />
                         </div>
                         {img.caption && (
@@ -120,7 +141,7 @@ function RelatedLinksBlock({ block }: { block: Extract<GuideBlock, { type: 'rela
             <div className="bg-stone-50 border border-stone-100 rounded-3xl p-8 md:p-10">
                 <h3 className="font-heading text-2xl font-bold text-stone-900 mb-6">Explore Further</h3>
                 <div className="flex flex-col gap-4">
-                    {block.links.map((link, i) => (
+                    {block.links.filter(link=>articleLink.safeParse(link.url).success).map((link, i) => (
                         <Link 
                             key={i} 
                             href={link.url}

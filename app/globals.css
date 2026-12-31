@@ -472,3 +472,13 @@ section {
   color: #12333b;
   transform: translateY(-2px);
 }
+
+.guide-content iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 1rem;
+    margin: 2rem auto;
+}

@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef } from 'react';
 import { Upload, X, Loader2, ImageIcon, AlertCircle } from 'lucide-react';
+import MediaPicker from '../../components/MediaPicker';
 import Image from 'next/image';
 
 const MAX_UPLOAD_SIZE = 3.5 * 1024 * 1024; // target after compression (stays under Next.js ~4.5MB multipart limit)
@@ -148,18 +149,7 @@ export default function ImageUploader({
     }, [handleFiles]);
 
     const remove = (index: number) => {
-        const url = images[index];
         onChange(images.filter((_, i) => i !== index));
-        if (url.includes('journey-images')) {
-            const path = url.split('journey-images/')[1];
-            if (path) {
-                fetch('/api/admin/upload-image', {
-                    method: 'DELETE',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ path }),
-                }).catch(() => {});
-            }
-        }
     };
 
     const isUploading = uploading.length > 0;
@@ -173,6 +163,8 @@ export default function ImageUploader({
                 </label>
             )}
 
+            {canUploadMore && <MediaPicker limit={effectiveMax-images.length} exclude={images}
+                onPick={urls=>onChange([...images,...urls])} />}
             {images.length > 0 && (
                 <div className={`grid gap-3 mb-3 ${single ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'}`}>
                     {images.map((url, i) => (
