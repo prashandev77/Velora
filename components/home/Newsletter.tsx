@@ -41,7 +41,7 @@ export default function Newsletter({ preview }: { preview: boolean }) {
     <section id="newsletter" tabIndex={-1} aria-labelledby="newsletter-title">
       <div>
         <span className="news-kicker">
-          <Mail size={17} aria-hidden /> The Avelora Journal
+          <Mail size={17} aria-hidden /> THE AVELORA EDIT
         </span>
         <h2 id="newsletter-title">
           Stay inspired <i>with Avelora</i>
