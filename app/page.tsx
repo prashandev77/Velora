@@ -11,7 +11,7 @@ export default async function HomePage() {
   ]);
   return (
     <SiteProvider settings={settings}>
-      <Home listings={listings} />
+      <Home listings={listings} newsletterPreview={process.env.VERCEL_ENV !== 'production'} />
     </SiteProvider>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { navbarContent, travelStyleContent, destinationsContent } from '@/lib/content';
+import Newsletter from './Newsletter';
 import { useRouter } from 'next/navigation';
 import { Opening, TravelStyles } from './Opening';
 import { Atlas, Guide } from './Map';
@@ -103,7 +104,7 @@ function Overlay({
     }
   }
 }
-export default function Home({ listings }: { listings: Listings }) {
+export default function Home({ listings, newsletterPreview }: { listings: Listings; newsletterPreview: boolean }) {
   const router = useRouter();
   const [panel, show] = useState<Panel | null>(null);
   const saved = useSaved();
@@ -144,6 +145,7 @@ export default function Home({ listings }: { listings: Listings }) {
         <Atlas show={show} start={start} />
         <Purpose />
         <PlanningSteps />
+        <Newsletter preview={newsletterPreview} />
       </main>
       <Foot />
       {panel && (

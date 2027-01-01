@@ -2,7 +2,7 @@
 import { SocialLinks, CopyrightYear, useSettings } from '../Social';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Heart, Menu, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, Heart, Mail, Menu, MessageCircle, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { footerContent as footer, navbarContent } from '@/lib/content';
@@ -27,6 +27,9 @@ function Nav() {
           {p.label}
         </Link>
       ))}
+      <Link className="news-link" href="/#newsletter" prefetch={false}>
+        <Mail size={15} aria-hidden /> Subscribe
+      </Link>
     </>
   );
 }

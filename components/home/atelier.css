@@ -2325,3 +2325,67 @@ body:has(.avelora dialog[open]) {
   width: 100%;
   height: 100%;
 }
+
+/* Journal newsletter */
+.avelora .news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.avelora nav .news-link svg { color: var(--gold); }
+.avelora nav { gap: clamp(12px, 1.5vw, 32px); }
+.avelora #newsletter {
+  scroll-margin-top: 80px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 6vw;
+  padding: clamp(54px, 7vw, 116px) var(--pad);
+  color: white;
+  background: linear-gradient(100deg, #092632ed, #102e3fc2), url('/Photos/Hero 3 - Tea new.webp') center 58%/cover;
+}
+#newsletter .news-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+}
+#newsletter h2 i { display: block; color: var(--gold); }
+#newsletter > div > p { color: inherit; max-width: 45ch; line-height: 1.65; }
+#newsletter .news-fields { display: grid; grid-template-columns: 1fr 1.35fr; gap: 14px; }
+#newsletter .news-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+  font-weight: 400;
+  cursor: pointer;
+}
+#newsletter input[type=checkbox] {
+  width: 17px;
+  height: 17px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--teal);
+}
+#newsletter small { display: block; }
+#newsletter small a { text-decoration: underline; }
+#newsletter .news-preview, #newsletter [role=alert] { font-size: 14px; color: #853a1a; margin: 0 0 14px; }
+#newsletter [role=alert] { margin: 14px 0 0; }
+#newsletter .news-success { padding: 32px; background: var(--sand); color: var(--ink); border-radius: 10px; }
+#newsletter .news-success svg { margin-bottom: 14px; color: var(--teal); }
+@media (min-width: 991px) and (max-width: 1240px) {
+  .avelora nav { gap: 12px; font-size: 13px; }
+  .avelora header { padding-inline: 3vw; }
+  .avelora .actions { gap: 12px; }
+}
+@media (max-width: 900px) {
+  .avelora #newsletter { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #newsletter .news-fields { grid-template-columns: 1fr; gap: 0; }
+}
